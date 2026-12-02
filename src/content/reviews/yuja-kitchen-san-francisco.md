@@ -1,0 +1,15 @@
+---
+title: "Yuja Kitchen"
+city: "san-francisco"
+date: "2026-01-30"
+score: null
+scoreExact: null
+categories: ["food"]
+images: ["/food/7030bb650738a86f.webp"]
+coords: [37.78702,-122.39201]
+approximateLocation: false
+instagram: "https://www.instagram.com/rahulfoodpics/"
+video: false
+---
+
+

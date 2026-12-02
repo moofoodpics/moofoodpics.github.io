@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import RankRow from '../../components/RankRow.astro';
+import {getEntry, render} from 'astro:content';
+import {getLists, fmtDate, type Review} from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getLists()).map(list => ({params: {slug: list.id}, props: {list}}));
+}
+const {list} = Astro.props;
+const {Content} = await render(list);
+const items = await Promise.all(list.data.items.map(async (i: {review: {collection: 'reviews'; id: string}; note?: string}) => ({review: (await getEntry(i.review)) as Review, note: i.note})));
+const others = (await getLists()).filter(l => l.id !== list.id);
+---
+<Base title={list.data.title} description={list.data.description} image={items[0]?.review.data.images[0]}>
+  <header class="page-head">
+    <div class="narrow">
+      <nav class="crumbs"><a href="/rankings/">Rankings</a></nav>
+      <h1>{list.data.title}</h1>
+      <p class="lede">{list.data.description}</p>
+      <p class="meta" style="margin-top:16px">Updated {fmtDate(list.data.updated)} · {items.length} places</p>
+    </div>
+  </header>
+  <div class="narrow" style="padding-top:36px">
+    <div class="prose" style="font-size:19px"><Content /></div>
+    <div style="margin-top:28px">
+      {items.map((it, i) => <RankRow n={i + 1} review={it.review} note={it.note} />)}
+    </div>
+    {others.length > 0 && (
+      <div style="margin-top:56px">
+        <p class="kicker">More rankings</p>
+        {others.map(o => <p style="margin-top:12px;font:500 24px var(--serif)"><a href={`/rankings/${o.id}/`}>{o.data.title} →</a></p>)}
+      </div>
+    )}
+  </div>
+</Base>

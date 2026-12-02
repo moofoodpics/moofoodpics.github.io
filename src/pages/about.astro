@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Score from '../components/Score.astro';
+import {SITE, getReviews} from '../lib/site';
+const reviews = await getReviews();
+const first = reviews.at(-1)!.data.date.getUTCFullYear();
+---
+<Base title="About" description="Who's behind moofoodpics and how the scores work.">
+  <header class="page-head">
+    <div class="narrow">
+      <p class="kicker">About</p>
+      <h1>Hi, I'm Rahul.</h1>
+      <p class="lede">I've been reviewing restaurants on Instagram as {SITE.instagramHandle} since {first}. This site is the home for all of it.</p>
+    </div>
+  </header>
+  <div class="narrow prose" style="padding-top:40px">
+    <p>I'm based in San Francisco, so most of the reviews here are from the Bay Area. When I travel, I keep eating and keep scoring, so you'll also find Tokyo, Madrid, Lisbon, New York and more.</p>
+    <h2>How the scores work</h2>
+    <p>Every place gets a score out of 10. Sometimes I go to a few decimal places, because 8.5 and 8.577 really are different meals.</p>
+    <div class="scale">
+      <div><Score value={9.2} outOf={false} /><b>Exceptional</b><p>Go out of your way. Top of the leaderboard.</p></div>
+      <div><Score value={8.6} outOf={false} /><b>Excellent</b><p>I'd happily go back.</p></div>
+      <div><Score value={8.1} outOf={false} /><b>Very good</b><p>Solid. Worth it if you're nearby.</p></div>
+      <div><Score value={7.3} outOf={false} /><b>Good</b><p>Fine, but something held it back.</p></div>
+      <div><Score value={5.5} outOf={false} /><b>Mixed</b><p>Wouldn't send you here.</p></div>
+      <div><Score value={2} outOf={false} /><b>Skip it</b><p>Learn from my mistakes.</p></div>
+    </div>
+    <h2>Say hi</h2>
+    <p>Recommendations, collabs or arguments about my rankings: message me on <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> or <a href={`mailto:${SITE.email}`}>email me</a>.</p>
+  </div>
+</Base>

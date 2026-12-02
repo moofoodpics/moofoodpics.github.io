@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getEntry} from 'astro:content';
+import {getLists, fmtDate} from '../../lib/site';
+const lists = await getLists();
+const cards = await Promise.all(lists.map(async l => ({
+  l, thumbs: (await Promise.all(l.data.items.slice(0, 3).map(i => getEntry(i.review)))).map(r => r?.data.images[0]),
+})));
+---
+<Base title="Rankings" description="Rahul's ranked lists: the SF Top 10, the best meals abroad, and more.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Rankings</p>
+      <h1>The lists</h1>
+      <p class="lede">The places I'd actually send you to, in order.</p>
+    </div>
+  </header>
+  <div class="wrap" style="padding-top:48px">
+    <div class="list-cards">
+      {cards.map(({l, thumbs}) => (
+        <a class="list-card" href={`/rankings/${l.id}/`}>
+          <div class="thumbs">{thumbs.map(src => src && <img src={src} alt="" loading="lazy" />)}</div>
+          <div class="inner">
+            <p class="meta">{l.data.items.length} places · Updated {fmtDate(l.data.updated, 'short')} {l.data.draft && <span class="tag draft">Draft</span>}</p>
+            <h3 style="margin-top:8px">{l.data.title}</h3>
+            <p>{l.data.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

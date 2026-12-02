@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getReviews, cityOf, cityUrl} from '../../lib/site';
+const reviews = await getReviews();
+const counts = new Map<string, number>();
+for (const r of reviews) counts.set(r.data.city, (counts.get(r.data.city) ?? 0) + 1);
+const byCountry = new Map<string, [string, number][]>();
+for (const [id, n] of counts) {
+  const c = cityOf(id).country || 'Elsewhere';
+  byCountry.set(c, [...(byCountry.get(c) ?? []), [id, n]]);
+}
+const groups = [...byCountry]
+  .map(([c, list]) => [c, list.sort((a, b) => b[1] - a[1])] as const)
+  .sort((a, b) => b[1].reduce((s, x) => s + x[1], 0) - a[1].reduce((s, x) => s + x[1], 0));
+---
+<Base title="Places" description="Restaurant reviews by city and country: San Francisco, New York, Tokyo, Madrid and more.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Places</p>
+      <h1>Eat by city</h1>
+      <p class="lede">{counts.size} cities in {byCountry.size} countries. Pick a city to see every review there, best first.</p>
+      <p style="margin-top:24px"><a class="btn" href="/map/">Open the map →</a></p>
+    </div>
+  </header>
+  <div class="wrap">
+    {groups.map(([country, list]) => (
+      <section class="country-block">
+        <h2>{country}</h2>
+        <div class="places-strip">
+          {list.map(([id, n]) => <a class="place-pill" href={cityUrl(id)}>{cityOf(id).name} <span>{n}</span></a>)}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getPosts, fmtDate} from '../../lib/site';
+const posts = await getPosts();
+---
+<Base title="Journal" description="Food writing by Rahul: trip reports, guides and thoughts on eating out.">
+  <header class="page-head">
+    <div class="narrow">
+      <p class="kicker">Journal</p>
+      <h1>Notes from the table</h1>
+      <p class="lede">Longer writing: trip reports, guides, and thoughts that don't fit in a caption.</p>
+    </div>
+  </header>
+  <div class="narrow">
+    {posts.length === 0 ? (
+      <div class="empty-state"><h2>First posts coming soon</h2><p>In the meantime, <a href="/rankings/">see the rankings</a>.</p></div>
+    ) : posts.map(p => (
+      <a class="post-row" href={`/journal/${p.id}/`} style={p.data.cover ? '' : 'grid-template-columns:1fr'}>
+        {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" />}
+        <div>
+          <p class="meta">{fmtDate(p.data.date)} {p.data.draft && <span class="tag draft">Draft</span>}</p>
+          <h2 style="margin-top:8px">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,45 @@
+---
+interface Props { images: string[]; title: string }
+const {images, title} = Astro.props;
+const shown = images.slice(0, 8);
+---
+{images.length > 0 && (
+  <div class="gallery" data-count={Math.min(images.length, 4)} data-gallery={JSON.stringify(images)}>
+    {shown.map((src, i) => (
+      <button type="button" data-index={i} aria-label={`Open photo ${i + 1} of ${images.length}`}>
+        <img src={src} alt={i === 0 ? `Food at ${title}` : ''} width="525" height="700" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+        {i === shown.length - 1 && images.length > shown.length && <span class="more-count">+{images.length - shown.length}</span>}
+      </button>
+    ))}
+  </div>
+)}
+<dialog class="lightbox" aria-label="Photo viewer">
+  <div class="stage">
+    <img alt="" />
+    <button class="close" type="button" aria-label="Close">✕</button>
+    <button class="prev" type="button" aria-label="Previous photo">←</button>
+    <button class="next" type="button" aria-label="Next photo">→</button>
+    <p class="count"></p>
+  </div>
+</dialog>
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (gallery && dlg) {
+    const imgs: string[] = JSON.parse(gallery.dataset.gallery!);
+    const img = dlg.querySelector('img')!, count = dlg.querySelector('.count')!;
+    let i = 0;
+    const show = (n: number) => { i = (n + imgs.length) % imgs.length; img.src = imgs[i]; count.textContent = `${i + 1} / ${imgs.length}`; };
+    gallery.addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-index]');
+      if (b) { show(Number(b.dataset.index)); dlg.showModal(); }
+    });
+    dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('.prev')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.next')!.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('click', e => { if (e.target === dlg || (e.target as HTMLElement).classList.contains('stage')) dlg.close(); });
+    dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+    const hide = () => { (dlg.querySelector('.prev') as HTMLElement).hidden = (dlg.querySelector('.next') as HTMLElement).hidden = imgs.length < 2; };
+    hide();
+  }
+</script>

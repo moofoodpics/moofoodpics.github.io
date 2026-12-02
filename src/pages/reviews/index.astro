@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import {getReviews, cityOf} from '../../lib/site';
+const reviews = await getReviews();
+const cityIds = [...new Set(reviews.map(r => r.data.city))];
+const byCountry = new Map<string, {id: string; name: string; n: number}[]>();
+for (const id of cityIds) {
+  const c = cityOf(id);
+  const list = byCountry.get(c.country) ?? [];
+  list.push({id, name: c.name, n: reviews.filter(r => r.data.city === id).length});
+  byCountry.set(c.country, list);
+}
+const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[0] === 'United States' ? 1 : a[0].localeCompare(b[0])));
+---
+<Base title="All reviews" description="Every restaurant, café and street-food stall I've reviewed, scored out of 10.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">The archive</p>
+      <h1>All reviews</h1>
+      <p class="lede">{reviews.length} meals and drinks, newest first. Filter by city, or sort to see the best and the worst.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <form class="filters" role="search" onsubmit="return false">
+      <label class="sr-only" for="q">Search reviews</label>
+      <input id="q" type="search" placeholder="Search a place, dish or city…" autocomplete="off" />
+      <label class="sr-only" for="city">City</label>
+      <select id="city">
+        <option value="">All cities</option>
+        {groups.map(([country, list]) => (
+          <optgroup label={country}>
+            {list.sort((a, b) => b.n - a.n).map(c => <option value={c.id}>{c.name} ({c.n})</option>)}
+          </optgroup>
+        ))}
+      </select>
+      <div class="seg" role="group" aria-label="Type">
+        <button type="button" data-cat="" aria-pressed="true">All</button>
+        <button type="button" data-cat="food" aria-pressed="false">Food</button>
+        <button type="button" data-cat="drinks" aria-pressed="false">Drinks</button>
+      </div>
+      <label class="sr-only" for="sort">Sort</label>
+      <select id="sort">
+        <option value="new">Newest</option>
+        <option value="best">Highest score</option>
+        <option value="worst">Lowest score</option>
+      </select>
+    </form>
+    <p class="result-count" aria-live="polite"></p>
+    <div class="grid" id="results">
+      {reviews.map((r, i) => <ReviewCard review={r} eager={i < 4} />)}
+    </div>
+    <div class="empty-state" hidden id="none"><h2>Nothing here yet</h2><p>Try another city or clear the search.</p></div>
+  </div>
+</Base>
+<script>
+  const grid = document.getElementById('results')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+  const q = document.getElementById('q') as HTMLInputElement;
+  const city = document.getElementById('city') as HTMLSelectElement;
+  const sort = document.getElementById('sort') as HTMLSelectElement;
+  const segs = [...document.querySelectorAll<HTMLButtonElement>('.seg button')];
+  const count = document.querySelector('.result-count')!;
+  const none = document.getElementById('none')!;
+  let cat = '';
+  const params = new URLSearchParams(location.search);
+  if (params.get('city')) city.value = params.get('city')!;
+  if (params.get('sort')) sort.value = params.get('sort')!;
+
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let shown = cards.filter(c => {
+      const ok = (!city.value || c.dataset.city === city.value) && (!cat || c.dataset.cats!.includes(cat)) && (!term || c.dataset.text!.includes(term));
+      c.hidden = !ok;
+      return ok;
+    });
+    const key = sort.value;
+    const sorted = [...cards].sort((a, b) =>
+      key === 'new' ? +b.dataset.date! - +a.dataset.date! :
+      key === 'best' ? +b.dataset.score! - +a.dataset.score! :
+      (+a.dataset.score! < 0 ? 99 : +a.dataset.score!) - (+b.dataset.score! < 0 ? 99 : +b.dataset.score!));
+    grid.append(...sorted);
+    count.textContent = `${shown.length} ${shown.length === 1 ? 'review' : 'reviews'}`;
+    none.hidden = shown.length > 0;
+    const p = new URLSearchParams();
+    if (city.value) p.set('city', city.value);
+    if (sort.value !== 'new') p.set('sort', sort.value);
+    history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+  }
+  q.addEventListener('input', apply);
+  city.addEventListener('change', apply);
+  sort.addEventListener('change', apply);
+  segs.forEach(b => b.addEventListener('click', () => {
+    cat = b.dataset.cat!;
+    segs.forEach(s => s.setAttribute('aria-pressed', String(s === b)));
+    apply();
+  }));
+  apply();
+</script>

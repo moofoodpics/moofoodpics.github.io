@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import {SITE} from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  fullBleed?: boolean;
+}
+const {title, description = SITE.description, image = '/food/2ba72c986ffd3201.webp', type = 'website', fullBleed = false} = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: restaurant reviews by Rahul`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  ['/reviews/', 'Reviews'],
+  ['/rankings/', 'Rankings'],
+  ['/journal/', 'Journal'],
+  ['/places/', 'Places'],
+  ['/map/', 'Map'],
+  ['/about/', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/">moofoodpics<span>.</span></a>
+        <nav class="nav" aria-label="Main">
+          {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <a class="header-ig" href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle} ↗</a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    {!fullBleed && (
+      <footer class="site-footer">
+        <div class="wrap">
+          <div class="brand-col">
+            <a class="wordmark" href="/">moofoodpics<span>.</span></a>
+            <p>{SITE.tagline} Every score is out of 10.</p>
+          </div>
+          <div>
+            <h4>Read</h4>
+            <ul>
+              <li><a href="/reviews/">All reviews</a></li>
+              <li><a href="/rankings/">Rankings</a></li>
+              <li><a href="/journal/">Journal</a></li>
+              <li><a href="/places/">Places</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href={`mailto:${SITE.email}`}>Email</a></li>
+              <li><a href="/rss.xml">RSS feed</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+          <p class="fine">© {new Date().getFullYear()} {SITE.author} · moofoodpics</p>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

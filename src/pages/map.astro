@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import MapExplorer, {type Pin} from '../components/MapExplorer';
+import {getReviews, cities, placeLabel, reviewUrl} from '../lib/site';
+const reviews = await getReviews();
+const pins: Pin[] = reviews.filter(r => r.data.coords).map(r => ({
+  id: r.id, title: r.data.title, city: r.data.city, place: placeLabel(r), score: r.data.score,
+  image: r.data.images[0], coords: r.data.coords!, approx: r.data.approximateLocation, url: reviewUrl(r),
+}));
+const cityList = cities
+  .map(c => ({id: c.id, name: c.name, center: c.center, zoom: c.zoom, n: pins.filter(p => p.city === c.id).length}))
+  .filter(c => c.n > 0).sort((a, b) => b.n - a.n);
+---
+<Base title="Map" description="Every restaurant Rahul has reviewed, on one map." fullBleed>
+  <MapExplorer client:only="react" pins={pins} cities={cityList} />
+</Base>

@@ -3,7 +3,7 @@ title: "Noodle Dynasty"
 city: "berkeley"
 date: "2022-10-31"
 score: "9.1"
-categories: ["food"]
+type: "food"
 images: ["/food/5686516bcc72c0a7.webp"]
 coords: [37.8672,-122.259]
 approximateLocation: false

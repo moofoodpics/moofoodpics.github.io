@@ -3,7 +3,7 @@ title: "The Matcha Tokyo"
 city: "tokyo"
 date: "2024-12-11"
 score: null
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [35.689015060902,139.70213502645]
 approximateLocation: false

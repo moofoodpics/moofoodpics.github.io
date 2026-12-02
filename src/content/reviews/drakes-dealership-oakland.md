@@ -3,7 +3,7 @@ title: "Drake’s Dealership"
 city: "oakland"
 date: "2022-10-31"
 score: "8.5"
-categories: ["food"]
+type: "food"
 images: ["/food/ee361d4d58226eda.webp"]
 coords: [37.812776402606,-122.26664705213]
 approximateLocation: false

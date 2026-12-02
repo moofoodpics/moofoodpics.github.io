@@ -3,7 +3,7 @@ title: "THH Sandwiches"
 city: "orange-county"
 date: "2023-01-11"
 score: "8.6"
-categories: ["food"]
+type: "food"
 images: ["/food/7a93137a425082d1.webp","/food/efc2ec895c1053b5.webp"]
 coords: [33.736081032882,-117.82477884939]
 approximateLocation: false

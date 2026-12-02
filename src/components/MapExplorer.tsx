@@ -3,7 +3,7 @@ import type {Map as GLMap, GeoJSONSource} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
-export type Pin = {id: string; title: string; city: string; place: string; score: number | null; scoreText: string | null; image?: string; coords: [number, number]; approx: boolean; url: string};
+export type Pin = {id: string; type: 'food' | 'cafe'; title: string; city: string; place: string; score: number | null; scoreText: string | null; image?: string; coords: [number, number]; approx: boolean; url: string};
 type City = {id: string; name: string; center: number[]; zoom: number; n: number};
 
 
@@ -13,6 +13,7 @@ export default function MapExplorer({pins, cities}: {pins: Pin[]; cities: City[]
   const [ready, setReady] = useState(false);
   const [cityId, setCityId] = useState('san-francisco');
   const [selected, setSelected] = useState<string | null>(null);
+  const [kind, setKind] = useState<'all' | 'food' | 'cafe'>('all');
 
   useEffect(() => {
     const c = new URLSearchParams(location.search).get('city');
@@ -20,8 +21,8 @@ export default function MapExplorer({pins, cities}: {pins: Pin[]; cities: City[]
   }, []);
 
   const shown = useMemo(
-    () => pins.filter(p => cityId === 'all' || p.city === cityId).sort((a, b) => (b.score ?? -1) - (a.score ?? -1)),
-    [pins, cityId],
+    () => pins.filter(p => (cityId === 'all' || p.city === cityId) && (kind === 'all' || p.type === kind)).sort((a, b) => (b.score ?? -1) - (a.score ?? -1)),
+    [pins, cityId, kind],
   );
   const current = pins.find(p => p.id === selected);
 
@@ -98,6 +99,11 @@ export default function MapExplorer({pins, cities}: {pins: Pin[]; cities: City[]
             <option value="all">Everywhere ({pins.length})</option>
             {cities.map(c => <option key={c.id} value={c.id}>{c.name} ({c.n})</option>)}
           </select>
+          <div className="toggle" role="group" aria-label="Show" style={{marginTop: 16}}>
+            {(['all', 'food', 'cafe'] as const).map(k => (
+              <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{k === 'all' ? 'All' : k === 'food' ? 'Food' : 'Cafés'}</button>
+            ))}
+          </div>
         </header>
         {shown.map(p => (
           <button key={p.id} className="map-item" aria-current={p.id === selected} onClick={() => setSelected(p.id)}>

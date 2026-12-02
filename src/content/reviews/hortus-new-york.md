@@ -3,7 +3,7 @@ title: "Hortus"
 city: "new-york"
 date: "2022-06-29"
 score: "9.1"
-categories: ["food"]
+type: "food"
 images: ["/food/239b112343a9eae5.webp","/food/f746979c512df28b.webp"]
 coords: [40.7454468,-73.9865063]
 approximateLocation: false

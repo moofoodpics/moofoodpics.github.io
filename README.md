@@ -8,7 +8,7 @@ and published on GitHub Pages every time `main` changes.
 Use **Pages CMS**: go to <https://app.pagescms.org>, sign in with GitHub, install its GitHub App on
 this repository when asked, and open `moofoodpics.github.io`. You'll see three sections:
 
-- **Reviews**: every place, as a sortable list (place, city, score, date). Open one to change the score,
+- **Reviews**: every place, as a sortable list (place, food or café, city, score, date). Open one to change the score,
   write the review, add what you ordered, swap photos, or hide it as a draft.
 - **Journal**: longer posts. New posts start as drafts. Untick *draft* when it's ready.
 - **Lists**: rankings like the SF Top 10. Reorder the places to change the ranking.
@@ -31,6 +31,7 @@ the piquillo peppers were unreal...
 - **First line:** the place name. A post without one is saved as a hidden draft, so name it in the editor.
 - **Score:** anything like `8.7/10`.
 - **City:** mention it anywhere (`SF`, `Tokyo`, `📍 Oakland`). If there's none, San Francisco is assumed.
+- **Food or café:** a caption that mentions coffee, matcha, latte, cappuccino, espresso or chai goes under Cafés. Anything else goes under Food.
 
 ### One-time setup
 

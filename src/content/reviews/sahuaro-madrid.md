@@ -3,7 +3,7 @@ title: "Sahuaro"
 city: "madrid"
 date: "2025-05-12"
 score: "8.1"
-categories: ["food"]
+type: "food"
 images: []
 coords: [40.4112099,-3.70712]
 approximateLocation: false

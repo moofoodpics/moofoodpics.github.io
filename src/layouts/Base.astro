@@ -14,7 +14,8 @@ const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — a food
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const nav = [
-  ['/reviews/', 'Index'],
+  ['/reviews/', 'Food'],
+  ['/cafes/', 'Cafés'],
   ['/rankings/', 'Lists'],
   ['/journal/', 'Journal'],
   ['/places/', 'Places'],

@@ -94,9 +94,9 @@ button, input, select { font: inherit; color: inherit; }
 
 .intro { padding: 120px var(--pad) 100px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; border-bottom: 1px solid var(--line); }
 .intro p.big { font: 300 clamp(24px, 2.8vw, 36px)/1.35 var(--serif); color: var(--fg); max-width: 22ch; }
-.intro .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 56px; align-self: end; }
+.intro .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px 56px; align-self: end; }
 .intro .facts b { display: block; font: 300 44px/1 var(--mono); letter-spacing: -0.03em; }
-@media (max-width: 800px) { .intro { grid-template-columns: 1fr; padding-block: 80px 64px; } .intro .facts { gap: 8px 32px; } }
+@media (max-width: 800px) { .intro { grid-template-columns: 1fr; padding-block: 80px 64px; } .intro .facts { gap: 20px 40px; grid-template-columns: repeat(2, auto); } }
 
 /* ---------- Index (table of reviews) ---------- */
 .index { border-top: 1px solid var(--line); }

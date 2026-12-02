@@ -3,7 +3,7 @@ title: "Lao Peng You"
 city: "chicago"
 date: "2024-04-15"
 score: null
-categories: ["food"]
+type: "food"
 images: []
 coords: [41.89617,-87.67791]
 approximateLocation: false

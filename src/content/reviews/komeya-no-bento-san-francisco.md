@@ -3,7 +3,7 @@ title: "Komeya No Bento"
 city: "san-francisco"
 date: "2025-06-01"
 score: null
-categories: ["food","drinks"]
+type: "food"
 images: []
 coords: [37.80007,-122.43134]
 approximateLocation: false

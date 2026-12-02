@@ -11,7 +11,8 @@ const reviews = defineCollection({
     date: z.coerce.date(),
     // Written exactly as you want it shown, e.g. "8.019191939393390330". Leave empty if unscored.
     score: z.union([z.string(), z.number()]).nullable().default(null),
-    categories: z.array(z.enum(['food', 'drinks'])).default(['food']),
+    // food = restaurants, street food, bakeries. cafe = coffee, matcha, chai.
+    type: z.enum(['food', 'cafe']).default('food'),
     images: z.array(z.string()).default([]),
     coords: z.tuple([z.number(), z.number()]).nullable().default(null),
     approximateLocation: z.boolean().default(false),

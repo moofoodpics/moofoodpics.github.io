@@ -3,7 +3,7 @@ title: "A brunch in New York"
 city: "new-york"
 date: "2022-06-29"
 score: "6.8"
-categories: ["food"]
+type: "food"
 images: ["/food/dff2b2a3eda75c5c.webp"]
 coords: [40.739689,-73.993433]
 approximateLocation: true

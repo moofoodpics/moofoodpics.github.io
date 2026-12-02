@@ -87,7 +87,7 @@ for (const m of posts) {
     city,
     date,
     score,
-    categories: /\b(matcha|coffee|latte|cappuccino|espresso|chai|tea)\b/i.test(caption) ? ['drinks'] : ['food'],
+    type: /\b(matcha|coffee|latte|cappuccino|cortado|espresso|chai|caf[eé]|caff[eè])\b/i.test(caption) ? 'cafe' : 'food',
     images,
     coords: c ? [c.center[1], c.center[0]] : null,
     approximateLocation: true,

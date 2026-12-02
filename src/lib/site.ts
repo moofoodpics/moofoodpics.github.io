@@ -52,4 +52,23 @@ export const excerpt = (body = '', len = 150) => {
 };
 
 export const reviewUrl = (r: Review) => `/reviews/${r.id}/`;
+export const TYPES = {
+  food: {label: 'Food', one: 'Food', url: '/reviews/'},
+  cafe: {label: 'Cafés', one: 'Café', url: '/cafes/'},
+} as const;
+export type ReviewType = keyof typeof TYPES;
+
+// Entry numbers run separately for food and cafés, oldest = 001, like pages in a diary.
+let numbers: Map<string, number> | undefined;
+export async function entryNo(r: Review) {
+  if (!numbers) {
+    numbers = new Map();
+    const all = await getReviews();
+    for (const t of Object.keys(TYPES)) {
+      const list = all.filter(x => x.data.type === t);
+      list.forEach((x, i) => numbers!.set(x.id, list.length - i));
+    }
+  }
+  return numbers.get(r.id)!;
+}
 export const cityUrl = (id: string) => `/places/${id}/`;

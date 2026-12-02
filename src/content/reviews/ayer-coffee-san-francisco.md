@@ -3,7 +3,7 @@ title: "Ayer Coffee"
 city: "san-francisco"
 date: "2025-11-28"
 score: null
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [37.784912,-122.43186]
 approximateLocation: true

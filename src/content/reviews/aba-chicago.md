@@ -3,7 +3,7 @@ title: "Aba"
 city: "chicago"
 date: "2024-04-18"
 score: null
-categories: ["food"]
+type: "food"
 images: []
 coords: [41.886975350565,-87.648797035217]
 approximateLocation: false

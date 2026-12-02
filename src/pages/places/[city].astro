@@ -11,7 +11,10 @@ export async function getStaticPaths() {
 const {city: id} = Astro.params;
 const city = cityOf(id!);
 const reviews = (await getReviews()).filter(r => r.data.city === id);
-const best = reviews.filter(r => r.data.score !== null).sort((a, b) => b.data.score! - a.data.score!);
+const byScore = (list: typeof reviews) => [...list.filter(r => r.data.score !== null).sort((a, b) => b.data.score! - a.data.score!), ...list.filter(r => r.data.score === null)];
+const food = byScore(reviews.filter(r => r.data.type === 'food'));
+const cafes = byScore(reviews.filter(r => r.data.type === 'cafe'));
+const best = food.filter(r => r.data.score !== null);
 const label = city.country && city.country !== 'United States' ? `${city.name}, ${city.country}` : city.name;
 const top = best.filter(r => r.data.images.length).slice(0, 4);
 ---
@@ -27,8 +30,16 @@ const top = best.filter(r => r.data.images.length).slice(0, 4);
       <div class="sheet">{top.map(r => <Frame review={r} />)}</div>
     </section>
   )}
-  <section class="section">
-    <div class="section-top"><h2>By score</h2></div>
-    <IndexRows reviews={[...best, ...reviews.filter(r => r.data.score === null)]} />
-  </section>
+  {food.length > 0 && (
+    <section class="section">
+      <div class="section-top"><h2>Food</h2><span class="label">{food.length} by score</span></div>
+      <IndexRows reviews={food} />
+    </section>
+  )}
+  {cafes.length > 0 && (
+    <section class="section">
+      <div class="section-top"><h2>Cafés</h2><span class="label">{cafes.length} by score</span></div>
+      <IndexRows reviews={cafes} />
+    </section>
+  )}
 </Base>

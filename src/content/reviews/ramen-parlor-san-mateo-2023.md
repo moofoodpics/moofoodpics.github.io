@@ -3,7 +3,7 @@ title: "Ramen Parlor"
 city: "san-mateo"
 date: "2023-12-07"
 score: null
-categories: ["food"]
+type: "food"
 images: ["/food/81837cb9a59880b1.webp"]
 coords: [37.561760715005,-122.31765525288]
 approximateLocation: false

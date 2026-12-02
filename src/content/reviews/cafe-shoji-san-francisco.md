@@ -3,7 +3,7 @@ title: "Cafe Shoji"
 city: "san-francisco"
 date: "2025-03-28"
 score: "7.3"
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [37.779862,-122.443771]
 approximateLocation: true

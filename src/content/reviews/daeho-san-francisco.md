@@ -3,7 +3,7 @@ title: "Daeho"
 city: "san-francisco"
 date: "2022-08-15"
 score: "8.5"
-categories: ["food"]
+type: "food"
 images: []
 coords: [37.78601,-122.42858]
 approximateLocation: false

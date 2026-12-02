@@ -3,7 +3,7 @@ title: "Wagamama, Heathrow"
 city: "london"
 date: "2025-05-11"
 score: "8.6272"
-categories: ["food"]
+type: "food"
 images: ["/food/08c40c5eaee25c8a.webp"]
 coords: [51.506,-0.106]
 approximateLocation: true

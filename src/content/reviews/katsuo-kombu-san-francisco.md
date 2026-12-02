@@ -3,7 +3,7 @@ title: "Katsuo + Kombu"
 city: "san-francisco"
 date: "2025-07-28"
 score: "8.677272"
-categories: ["food"]
+type: "food"
 images: []
 coords: [37.779426,-122.426597]
 approximateLocation: true

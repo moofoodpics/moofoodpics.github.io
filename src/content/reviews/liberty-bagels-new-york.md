@@ -3,7 +3,7 @@ title: "Liberty Bagels"
 city: "new-york"
 date: "2022-06-29"
 score: "8.0"
-categories: ["food"]
+type: "food"
 images: ["/food/676afa7ae49f4fd1.webp"]
 coords: [40.734478,-73.990592]
 approximateLocation: true

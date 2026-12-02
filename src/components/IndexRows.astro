@@ -1,11 +1,9 @@
 ---
 // A plain table of reviews. Hovering a row shows its photo next to the cursor.
-import {fmtDate, placeLabel, reviewUrl, scoreText, pad, getReviews, type Review} from '../lib/site';
+import {fmtDate, placeLabel, reviewUrl, scoreText, pad, entryNo, type Review} from '../lib/site';
 interface Props { reviews: Review[]; numbered?: 'date' | 'rank'; filterable?: boolean }
 const {reviews, numbered = 'date', filterable = false} = Astro.props;
-// Every review keeps a permanent entry number, oldest = 001, like pages in a diary.
-const all = await getReviews();
-const entry = new Map(all.map((r, i) => [r.id, all.length - i]));
+const nums = await Promise.all(reviews.map(entryNo));
 ---
 <div class="index" data-index>
   <div class="row head-row" aria-hidden="true"><span>No.</span><span>Place</span><span>Where</span><span>Visited</span><span style="text-align:right">Score</span></div>
@@ -15,10 +13,9 @@ const entry = new Map(all.map((r, i) => [r.id, all.length - i]));
       <a class="row" href={reviewUrl(r)} data-img={r.data.images[0] ?? ''}
         {...(filterable && {
           'data-city': r.data.city, 'data-score': r.data.score ?? -1, 'data-date': r.data.date.getTime(),
-          'data-cats': r.data.categories.join(' '),
           'data-text': `${r.data.title} ${placeLabel(r)} ${r.body ?? ''}`.toLowerCase(),
         })}>
-        <span class="n">{numbered === 'rank' ? pad(i + 1, 2) : pad(entry.get(r.id)!)}</span>
+        <span class="n">{numbered === 'rank' ? pad(i + 1, 2) : pad(nums[i])}</span>
         <span class="t">{r.data.title}{r.data.draft && <span class="draft">draft</span>}</span>
         <span class="where">{placeLabel(r)}</span>
         <span class="date">{fmtDate(r.data.date, 'num')}</span>

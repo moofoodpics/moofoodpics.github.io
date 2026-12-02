@@ -3,7 +3,7 @@ title: "A tuna melt in Kyoto"
 city: "kyoto"
 date: "2024-12-24"
 score: "6.89"
-categories: ["food","drinks"]
+type: "cafe"
 images: ["/food/3abee8a70d429dad.webp"]
 coords: [35.006689,135.767749]
 approximateLocation: true

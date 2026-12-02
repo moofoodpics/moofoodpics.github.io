@@ -3,7 +3,7 @@ title: "Nagomi Cafe"
 city: "nara"
 date: "2024-12-16"
 score: "0.1"
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [34.682,135.832]
 approximateLocation: true

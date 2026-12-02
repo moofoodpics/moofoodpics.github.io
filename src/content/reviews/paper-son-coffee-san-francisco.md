@@ -3,7 +3,7 @@ title: "Paper Son Coffee"
 city: "san-francisco"
 date: "2025-12-05"
 score: null
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [37.77113,-122.438857]
 approximateLocation: true

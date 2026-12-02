@@ -10,9 +10,12 @@ const lists = await getLists();
 const posts = await getPosts();
 
 // Hero: the five most recent reviews scoring 8.5 or more that have a photo.
-const hero = reviews.filter(r => (r.data.score ?? 0) >= 8.5 && r.data.images.length).slice(0, 5);
-const recent = reviews.slice(0, 12);
-const sheet = reviews.filter(r => r.data.images.length && !hero.includes(r)).slice(0, 8);
+const food = reviews.filter(r => r.data.type === 'food');
+const cafes = reviews.filter(r => r.data.type === 'cafe');
+const hero = food.filter(r => (r.data.score ?? 0) >= 8.5 && r.data.images.length).slice(0, 5);
+const recent = food.slice(0, 10);
+const recentCafes = cafes.filter(r => r.data.images.length).slice(0, 4);
+const sheet = food.filter(r => r.data.images.length && !hero.includes(r)).slice(0, 8);
 
 const listData = await Promise.all(lists.map(async l => ({
   l, items: (await Promise.all(l.data.items.slice(0, 5).map(i => getEntry(i.review)))) as Review[],
@@ -55,7 +58,8 @@ const countries = new Set(reviews.map(r => cityOf(r.data.city).country).filter(B
     <div>
       <p class="big">Restaurants, cafés and street food, scored out of ten. Mostly in San Francisco, sometimes much further away.</p>
       <div class="facts" style="margin-top:56px">
-        <div><b>{reviews.length}</b><span class="label">meals</span></div>
+        <div><b>{food.length}</b><span class="label">meals</span></div>
+        <div><b>{cafes.length}</b><span class="label">cafés</span></div>
         <div><b>{cities.size}</b><span class="label">cities</span></div>
         <div><b>{countries.size}</b><span class="label">countries</span></div>
       </div>
@@ -63,8 +67,13 @@ const countries = new Set(reviews.map(r => cityOf(r.data.city).country).filter(B
   </section>
 
   <section class="section">
-    <div class="section-top"><h2>Lately</h2><a class="u" href="/reviews/">Full index ↗</a></div>
+    <div class="section-top"><h2>Lately</h2><a class="u" href="/reviews/">All {food.length} meals ↗</a></div>
     <IndexRows reviews={recent} />
+  </section>
+
+  <section class="section">
+    <div class="section-top"><h2>Cafés</h2><a class="u" href="/cafes/">All {cafes.length} cafés ↗</a></div>
+    <div class="sheet">{recentCafes.map(r => <Frame review={r} />)}</div>
   </section>
 
   <section class="section">

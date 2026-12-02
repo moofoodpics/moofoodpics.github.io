@@ -3,7 +3,7 @@ title: "Rara"
 city: "south-bay"
 date: "2025-04-05"
 score: null
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [37.4282105,-122.1430557]
 approximateLocation: false

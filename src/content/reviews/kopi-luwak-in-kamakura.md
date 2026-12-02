@@ -3,7 +3,7 @@ title: "Kopi luwak in Kamakura"
 city: "kamakura"
 date: "2024-12-13"
 score: "7.0"
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [35.3167,139.55]
 approximateLocation: false

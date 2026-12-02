@@ -3,7 +3,7 @@ title: "Plow"
 city: "san-francisco"
 date: "2026-09-08"
 score: null
-categories: ["food"]
+type: "food"
 images: ["/food/d88ea0c566807b0f.webp"]
 coords: [37.76253,-122.39524]
 approximateLocation: false

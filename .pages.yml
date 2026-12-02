@@ -17,9 +17,9 @@ content:
     format: yaml-frontmatter
     filename: '{primary}.md'
     view:
-      fields: [title, city, score, date]
+      fields: [title, type, city, score, date]
       primary: title
-      sort: [date, score, title]
+      sort: [date, score, title, type]
       search: [title, city]
       default:
         sort: date
@@ -83,12 +83,14 @@ content:
         type: date
         options:
           format: yyyy-MM-dd
-      - name: categories
-        label: Type
+      - name: type
+        label: Food or café
         type: select
+        default: food
         options:
-          multiple: true
-          values: [food, drinks]
+          values:
+            - {value: food, label: Food}
+            - {value: cafe, label: "Café (coffee, matcha, chai)"}
       - name: cuisine
         type: string
       - name: price

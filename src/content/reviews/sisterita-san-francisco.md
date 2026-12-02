@@ -3,7 +3,7 @@ title: "Sisterita"
 city: "san-francisco"
 date: "2023-09-25"
 score: "8.0"
-categories: ["food"]
+type: "food"
 images: ["/food/27ac83fc87eadad1.webp"]
 coords: [37.793979917318,-122.40419391543]
 approximateLocation: false

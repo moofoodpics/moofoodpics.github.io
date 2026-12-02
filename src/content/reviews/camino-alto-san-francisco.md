@@ -3,7 +3,7 @@ title: "Camino Alto"
 city: "san-francisco"
 date: "2025-04-12"
 score: "8.13"
-categories: ["food"]
+type: "food"
 images: []
 coords: [37.797943115234,-122.42760745244]
 approximateLocation: false

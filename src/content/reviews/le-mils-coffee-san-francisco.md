@@ -3,7 +3,7 @@ title: "Le Mil’s Coffee"
 city: "san-francisco"
 date: "2026-08-30"
 score: "8.77"
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [37.78932,-122.4202]
 approximateLocation: false

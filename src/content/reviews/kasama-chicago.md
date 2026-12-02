@@ -3,7 +3,7 @@ title: "Kasama"
 city: "chicago"
 date: "2024-04-14"
 score: null
-categories: ["food"]
+type: "food"
 images: []
 coords: [41.8997,-87.67556]
 approximateLocation: false

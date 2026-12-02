@@ -27,7 +27,7 @@ for (const r of [...reviews].sort((a, b) => a.date.localeCompare(b.date))) {
     city: r.city,
     date: r.date,
     score: exact,
-    categories: r.categories?.length ? r.categories : ['food'],
+    type: r.categories?.includes('drinks') ? 'cafe' : 'food',
     images: r.images,
     coords: r.coords,
     approximateLocation: Boolean(r.approximateLocation),

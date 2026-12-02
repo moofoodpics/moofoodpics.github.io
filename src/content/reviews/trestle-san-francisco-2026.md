@@ -3,7 +3,7 @@ title: "Trestle"
 city: "san-francisco"
 date: "2026-06-05"
 score: "8.544646"
-categories: ["food"]
+type: "food"
 images: []
 coords: [37.7961962,-122.4045409]
 approximateLocation: false

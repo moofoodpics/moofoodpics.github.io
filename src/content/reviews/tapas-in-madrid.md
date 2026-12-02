@@ -3,7 +3,7 @@ title: "Tapas in Madrid"
 city: "madrid"
 date: "2025-05-14"
 score: "7.4"
-categories: ["food"]
+type: "food"
 images: []
 coords: [40.416478,-3.699594]
 approximateLocation: true

@@ -1,16 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {render} from 'astro:content';
-import {getReviews, getLists, cityOf, cityUrl, fmtDate, reviewUrl, excerpt, pad, SITE, type Review} from '../../lib/site';
+import {getReviews, getLists, cityOf, cityUrl, fmtDate, reviewUrl, excerpt, pad, entryNo, TYPES, SITE, type Review} from '../../lib/site';
 
 export async function getStaticPaths() {
+  // "Before" and "After" stay within the same type, so cafés link to cafés.
   const reviews = await getReviews();
-  return reviews.map((review, i) => ({
-    params: {slug: review.id},
-    props: {review, no: reviews.length - i, newer: reviews[i - 1], older: reviews[i + 1]},
-  }));
+  return reviews.map(review => {
+    const same = reviews.filter(r => r.data.type === review.data.type);
+    const i = same.indexOf(review);
+    return {params: {slug: review.id}, props: {review, newer: same[i - 1], older: same[i + 1]}};
+  });
 }
-const {review, no, newer, older} = Astro.props as {review: Review; no: number; newer?: Review; older?: Review};
+const {review, newer, older} = Astro.props as {review: Review; newer?: Review; older?: Review};
+const no = await entryNo(review);
+const kind = TYPES[review.data.type];
 const d = review.data;
 const {Content} = await render(review);
 const city = cityOf(d.city);
@@ -36,7 +40,7 @@ const jsonLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article class="review">
     <div class="text">
-      <p class="label fade">No. {pad(no)} · <a href={cityUrl(d.city)}>{where}</a></p>
+      <p class="label fade"><a href={kind.url}>{kind.one}</a> No. {pad(no)} · <a href={cityUrl(d.city)}>{where}</a></p>
       <h1 class="fade d1">{d.title}{d.draft && <span class="draft">draft</span>}</h1>
       <p class="score-big fade d2">
         {score ? <><b>{score}</b><span>/ 10</span></> : <span>Not scored</span>}

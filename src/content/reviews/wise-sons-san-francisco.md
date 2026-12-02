@@ -3,7 +3,7 @@ title: "Wise Sons"
 city: "san-francisco"
 date: "2022-08-07"
 score: "8.3"
-categories: ["food"]
+type: "food"
 images: ["/food/474f426e76054bd7.webp"]
 coords: [37.75255,-122.41533]
 approximateLocation: false

@@ -3,7 +3,7 @@ title: "Clinton Street Baking Company"
 city: "new-york"
 date: "2023-12-07"
 score: "8.0"
-categories: ["food"]
+type: "food"
 images: ["/food/c1706066e7727941.webp","/food/00485eb2e101e173.webp","/food/813abd51b31ed5d1.webp","/food/687de606d63047c0.webp"]
 coords: [40.72117,-73.98389]
 approximateLocation: false

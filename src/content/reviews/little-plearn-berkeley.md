@@ -3,7 +3,7 @@ title: "Little Plearn"
 city: "berkeley"
 date: "2022-11-16"
 score: "6.8"
-categories: ["food"]
+type: "food"
 images: ["/food/129da8dbb023b5c3.webp","/food/d75e9b990bf5e19c.webp"]
 coords: [37.8679599,-122.26737]
 approximateLocation: false

@@ -3,7 +3,7 @@ title: "Imm Thai Street Food"
 city: "berkeley"
 date: "2022-12-29"
 score: "9.2"
-categories: ["food"]
+type: "food"
 images: ["/food/85984753f964d00e.webp","/food/2bb834bec4aad58c.webp"]
 coords: [37.8718947,-122.2691177]
 approximateLocation: false

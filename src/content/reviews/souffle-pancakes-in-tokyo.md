@@ -3,7 +3,7 @@ title: "Soufflé pancakes in Tokyo"
 city: "tokyo"
 date: "2024-12-14"
 score: "9.0367"
-categories: ["food"]
+type: "food"
 images: []
 coords: [35.691158932655,139.68981475217]
 approximateLocation: false

@@ -3,7 +3,7 @@ title: "Coffee in Zurich"
 city: "zurich"
 date: "2025-08-08"
 score: "9.010192"
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [47.372,8.54]
 approximateLocation: true

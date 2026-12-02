@@ -3,7 +3,7 @@ title: "Falafel Tazah"
 city: "san-mateo"
 date: "2025-07-28"
 score: null
-categories: ["food"]
+type: "food"
 images: []
 coords: [37.5593204,-122.2673514]
 approximateLocation: false

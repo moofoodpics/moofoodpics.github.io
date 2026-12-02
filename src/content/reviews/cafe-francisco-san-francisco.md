@@ -3,7 +3,7 @@ title: "Cafe Francisco"
 city: "san-francisco"
 date: "2025-12-06"
 score: null
-categories: ["drinks"]
+type: "cafe"
 images: []
 coords: [37.80475,-122.41193]
 approximateLocation: false

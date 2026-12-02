@@ -1,0 +1,200 @@
+# Editor for moofoodpics: sign in at https://app.pagescms.org with GitHub and open this repository.
+# Every save is a commit to main, and the site republishes itself a couple of minutes later.
+
+media:
+  input: public/food
+  output: /food
+
+settings:
+  content:
+    merge: true   # keep fields the editor doesn't show (like map coordinates)
+
+content:
+  - name: reviews
+    label: Reviews
+    type: collection
+    path: src/content/reviews
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      fields: [title, city, score, date]
+      primary: title
+      sort: [date, score, title]
+      search: [title, city]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Place
+        type: string
+        required: true
+      - name: score
+        label: Score
+        description: Out of 10, exactly as you want it shown (e.g. 8.019191939393390330). Leave empty for no score.
+        type: string
+      - name: city
+        label: City
+        description: Missing a city? Add it to src/data/cities.json first.
+        type: select
+        required: true
+        options:
+          values:
+              - {value: san-francisco, label: "San Francisco"}
+              - {value: berkeley, label: "Berkeley"}
+              - {value: oakland, label: "Oakland"}
+              - {value: san-mateo, label: "San Mateo"}
+              - {value: south-bay, label: "South Bay"}
+              - {value: orange-county, label: "Orange County"}
+              - {value: los-angeles, label: "Los Angeles"}
+              - {value: stockton, label: "Stockton"}
+              - {value: new-york, label: "New York"}
+              - {value: chicago, label: "Chicago"}
+              - {value: kansas-city, label: "Kansas City"}
+              - {value: austin, label: "Austin"}
+              - {value: salt-lake-city, label: "Salt Lake City"}
+              - {value: sonoma, label: "Sonoma"}
+              - {value: san-carlos, label: "San Carlos"}
+              - {value: morro-bay, label: "Morro Bay"}
+              - {value: hawaii, label: "Hawaii"}
+              - {value: tokyo, label: "Tokyo, Japan"}
+              - {value: osaka, label: "Osaka, Japan"}
+              - {value: kyoto, label: "Kyoto, Japan"}
+              - {value: nara, label: "Nara, Japan"}
+              - {value: kamakura, label: "Kamakura, Japan"}
+              - {value: london, label: "London, United Kingdom"}
+              - {value: paris, label: "Paris, France"}
+              - {value: madrid, label: "Madrid, Spain"}
+              - {value: barcelona, label: "Barcelona, Spain"}
+              - {value: lisbon, label: "Lisbon, Portugal"}
+              - {value: porto, label: "Porto, Portugal"}
+              - {value: douro-valley, label: "Douro Valley, Portugal"}
+              - {value: berlin, label: "Berlin, Germany"}
+              - {value: prague, label: "Prague, Czech Republic"}
+              - {value: dubrovnik, label: "Dubrovnik, Croatia"}
+              - {value: zurich, label: "Zurich, Switzerland"}
+              - {value: lucerne, label: "Lucerne, Switzerland"}
+              - {value: chennai, label: "Chennai, India"}
+              - {value: kerala, label: "Kerala, India"}
+              - {value: tiruchirappalli, label: "Tiruchirappalli, India"}
+              - {value: abu-dhabi, label: "Abu Dhabi, United Arab Emirates"}
+      - name: date
+        label: Visited
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: categories
+        label: Type
+        type: select
+        options:
+          multiple: true
+          values: [food, drinks]
+      - name: cuisine
+        type: string
+      - name: price
+        type: select
+        options:
+          values: ['$', '$$', '$$$', '$$$$']
+      - name: dishes
+        label: What I ordered
+        type: string
+        list: true
+      - name: images
+        label: Photos
+        description: The first photo is the cover.
+        type: image
+        options:
+          multiple: true
+      - name: instagram
+        label: Instagram link
+        type: string
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: false
+      - name: body
+        label: Review
+        type: rich-text
+
+  - name: posts
+    label: Journal
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        label: One-line summary
+        type: string
+        required: true
+      - name: date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: cover
+        label: Cover photo
+        type: image
+      - name: reviews
+        label: Places mentioned
+        description: Review file names, e.g. marufuku-ramen-san-francisco
+        type: string
+        list: true
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: true
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: lists
+    label: Lists
+    type: collection
+    path: src/content/lists
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      fields: [title, updated]
+      primary: title
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: string
+        required: true
+      - name: updated
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: order
+        label: Position on the Lists page
+        type: number
+      - name: items
+        label: Places, in order
+        type: object
+        list: true
+        fields:
+          - name: review
+            label: Review file name
+            description: e.g. marufuku-ramen-san-francisco (the review's web address after /reviews/)
+            type: string
+            required: true
+          - name: note
+            label: One-line note
+            type: string
+      - name: draft
+        type: boolean
+        default: false
+      - name: body
+        label: Intro
+        type: rich-text

@@ -2,8 +2,7 @@
 title: "Ippodo Tea"
 city: "kyoto"
 date: "2024-12-24"
-score: 1
-scoreExact: "1"
+score: "1"
 categories: ["drinks"]
 images: ["/food/467ad20a994f3cc6.webp"]
 coords: [35.005,135.77]

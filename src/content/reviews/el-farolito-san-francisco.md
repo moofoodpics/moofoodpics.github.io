@@ -2,8 +2,7 @@
 title: "El Farolito"
 city: "san-francisco"
 date: "2022-12-29"
-score: 8.6
-scoreExact: "8.6"
+score: "8.6"
 categories: ["food"]
 images: ["/food/01b5f62eb469f126.webp","/food/0813982880f5f4ee.webp"]
 coords: [37.752740185762,-122.41121857899]

@@ -2,8 +2,7 @@
 title: "Kopi luwak in Kamakura"
 city: "kamakura"
 date: "2024-12-13"
-score: 7
-scoreExact: "7.0"
+score: "7.0"
 categories: ["drinks"]
 images: []
 coords: [35.3167,139.55]

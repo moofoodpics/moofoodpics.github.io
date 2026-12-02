@@ -2,8 +2,7 @@
 title: "L’Industrie Pizzeria"
 city: "new-york"
 date: "2023-12-07"
-score: 9.3
-scoreExact: "9.3"
+score: "9.3"
 categories: ["food"]
 images: ["/food/44293d1b0c1fb251.webp","/food/dabf20fbcda4fda5.webp","/food/3cabeae32b0cab01.webp"]
 coords: [40.71162,-73.95783]

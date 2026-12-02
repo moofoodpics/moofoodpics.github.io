@@ -3,7 +3,6 @@ title: "Stereoscope Coffee"
 city: "orange-county"
 date: "2025-06-22"
 score: null
-scoreExact: null
 categories: ["drinks"]
 images: []
 coords: [33.65582,-117.86783]

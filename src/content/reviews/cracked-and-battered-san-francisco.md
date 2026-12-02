@@ -3,7 +3,6 @@ title: "Cracked & Battered"
 city: "san-francisco"
 date: "2024-11-11"
 score: null
-scoreExact: null
 categories: ["food"]
 images: []
 coords: [37.76266,-122.39719]

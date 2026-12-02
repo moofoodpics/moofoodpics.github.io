@@ -2,8 +2,7 @@
 title: "Cordon Bleu"
 city: "san-francisco"
 date: "2022-07-22"
-score: 0
-scoreExact: "0"
+score: "0"
 categories: ["food"]
 images: ["/food/70253fa93b964e9e.webp"]
 coords: [37.7907893,-122.4202355]

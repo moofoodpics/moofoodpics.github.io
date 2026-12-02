@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   const items = [
     ...posts.map(p => ({title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/journal/${p.id}/`})),
     ...reviews.map(r => ({
-      title: `${r.data.title}, ${cityOf(r.data.city).name}${r.data.score !== null ? ` (${r.data.score}/10)` : ''}`,
+      title: `${r.data.title}, ${cityOf(r.data.city).name}${r.data.scoreText ? ` (${r.data.scoreText}/10)` : ''}`,
       description: excerpt(r.body, 300),
       pubDate: r.data.date,
       link: `/reviews/${r.id}/`,

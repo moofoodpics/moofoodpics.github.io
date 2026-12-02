@@ -2,8 +2,7 @@
 title: "Shorebird"
 city: "orange-county"
 date: "2022-12-14"
-score: 6.8
-scoreExact: "6.8"
+score: "6.8"
 categories: ["food"]
 images: ["/food/48833557c3d68063.webp","/food/96617092645936e9.webp"]
 coords: [33.610077324626,-117.92747049122]

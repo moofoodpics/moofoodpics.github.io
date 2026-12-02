@@ -1,31 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Score from '../../components/Score.astro';
-import Gallery from '../../components/Gallery.astro';
-import ReviewCard from '../../components/ReviewCard.astro';
 import {render} from 'astro:content';
-import {getReviews, getLists, cityOf, cityUrl, fmtDate, scoreWord, reviewUrl, excerpt, SITE, type Review} from '../../lib/site';
+import {getReviews, getLists, cityOf, cityUrl, fmtDate, reviewUrl, excerpt, pad, SITE, type Review} from '../../lib/site';
 
 export async function getStaticPaths() {
   const reviews = await getReviews();
-  return reviews.map(review => ({params: {slug: review.id}, props: {review}}));
+  return reviews.map((review, i) => ({
+    params: {slug: review.id},
+    props: {review, no: reviews.length - i, newer: reviews[i - 1], older: reviews[i + 1]},
+  }));
 }
-const {review} = Astro.props as {review: Review};
+const {review, no, newer, older} = Astro.props as {review: Review; no: number; newer?: Review; older?: Review};
 const d = review.data;
 const {Content} = await render(review);
 const city = cityOf(d.city);
 const all = await getReviews();
 const otherVisits = all.filter(r => r.id !== review.id && r.data.title === d.title && r.data.city === d.city);
-const nearby = all.filter(r => r.data.city === d.city && r.id !== review.id && r.data.images.length && !otherVisits.includes(r))
-  .sort((a, b) => (b.data.score ?? 0) - (a.data.score ?? 0)).slice(0, 4);
-const lists = (await getLists()).flatMap(l => {
+const ranked = (await getLists()).flatMap(l => {
   const i = l.data.items.findIndex(it => it.review.id === review.id);
   return i >= 0 ? [{list: l, rank: i + 1}] : [];
 });
 const hasBody = Boolean(review.body?.trim());
-const mapsUrl = d.coords && !d.approximateLocation
-  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.title} ${city.name}`)}`
-  : null;
+const score = d.scoreText;
+const where = city.country && city.country !== 'United States' ? `${city.name}, ${city.country}` : city.name;
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Review',
   itemReviewed: {'@type': 'Restaurant', name: d.title, address: {'@type': 'PostalAddress', addressLocality: city.name, addressCountry: city.country}},
@@ -35,75 +32,42 @@ const jsonLd = {
   ...(hasBody && {reviewBody: excerpt(review.body, 500)}),
 };
 ---
-<Base title={`${d.title}, ${city.name}`} description={hasBody ? excerpt(review.body, 155) : `${d.title} in ${city.name}${d.score !== null ? `, scored ${d.score}/10` : ''}. Photos and review by Rahul.`} image={d.images[0]} type="article">
+<Base title={`${d.title}, ${city.name}`} description={hasBody ? excerpt(review.body, 155) : `${d.title} in ${where}${score ? `, ${score}/10` : ''}. Photos and notes by Rahul.`} image={d.images[0]} type="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <article class="wrap">
-    <header class="review-head">
-      <div>
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/reviews/">Reviews</a><span>/</span>
-          <a href={cityUrl(d.city)}>{city.name}</a>
-        </nav>
-        <h1>{d.title}</h1>
-        <p class="meta">
-          <a href={cityUrl(d.city)}>{city.name}{city.country && city.country !== 'United States' ? `, ${city.country}` : ''}</a>
-          <span class="dot">Visited {fmtDate(d.date)}</span>
-          {d.categories.includes('drinks') && <span class="dot">Drinks</span>}
-          {d.draft && <span class="tag draft">Draft</span>}
-        </p>
+  <article class="review">
+    <div class="text">
+      <p class="label fade">No. {pad(no)} · <a href={cityUrl(d.city)}>{where}</a></p>
+      <h1 class="fade d1">{d.title}{d.draft && <span class="draft">draft</span>}</h1>
+      <p class="score-big fade d2">
+        {score ? <><b>{score}</b><span>/ 10</span></> : <span>Not scored</span>}
+      </p>
+      <div class="prose fade d3">
+        {hasBody ? <Content /> : <p class="quiet">No notes for this one yet, just the photos.</p>}
       </div>
-      {d.score !== null ? (
-        <div class="verdict">
-          <Score value={d.score} />
-          <div>
-            <p class="word">{scoreWord(d.score)}</p>
-            {d.scoreExact && d.scoreExact !== String(d.score) && d.scoreExact !== d.score.toFixed(1) && <p class="exact">Exact: {d.scoreExact}</p>}
-          </div>
-        </div>
-      ) : (
-        <div class="verdict unscored"><span class="score">Not scored</span></div>
-      )}
-    </header>
-
-    <Gallery images={d.images} title={d.title} />
-
-    <div class="review-layout">
-      <div>
-        {hasBody ? <div class="prose"><Content /></div> : <p class="empty-note">Just the photos for this one. A full write-up may come later.</p>}
-        {d.video && d.instagram && <p class="meta" style="margin-top:28px">There's a video of this one: <a href={d.instagram} target="_blank" rel="noopener">watch it on Instagram ↗</a></p>}
-      </div>
-      <aside class="facts" aria-label="Details">
-        <dl>
-          <div><dt>Score</dt><dd>{d.score !== null ? `${d.scoreExact ?? d.score} / 10` : '—'}</dd></div>
-          <div><dt>Where</dt><dd><a href={cityUrl(d.city)}>{city.name}</a></dd></div>
-          {city.country && <div><dt>Country</dt><dd>{city.country}</dd></div>}
-          {d.cuisine && <div><dt>Cuisine</dt><dd>{d.cuisine}</dd></div>}
-          {d.price && <div><dt>Price</dt><dd>{d.price}</dd></div>}
-          <div><dt>Visited</dt><dd>{fmtDate(d.date)}</dd></div>
-          {d.dishes?.length && <div><dt>Ordered</dt><dd>{d.dishes.join(', ')}</dd></div>}
-          {lists.map(({list, rank}) => <div><dt>Ranked</dt><dd><a href={`/rankings/${list.id}/`}>#{rank}, {list.data.title}</a></dd></div>)}
-        </dl>
-        {mapsUrl && <a class="ig" href={mapsUrl} target="_blank" rel="noopener">Find it on Google Maps ↗</a>}
-        {d.instagram && <a class="ig" href={d.instagram} target="_blank" rel="noopener">See the original post ↗</a>}
-        {otherVisits.length > 0 && (
-          <div style="margin-top:24px">
-            <p class="kicker" style="margin-bottom:10px">Other visits</p>
-            {otherVisits.map(v => <p><a href={reviewUrl(v)}>{fmtDate(v.data.date)}{v.data.score !== null && ` · ${v.data.score}/10`}</a></p>)}
-          </div>
-        )}
-      </aside>
+      <dl>
+        <dt>Visited</dt><dd>{fmtDate(d.date)}</dd>
+        <dt>Where</dt><dd><a class="u" href={cityUrl(d.city)}>{where}</a>{d.approximateLocation && <span class="muted"> (area)</span>}</dd>
+        {d.cuisine && <><dt>Cuisine</dt><dd>{d.cuisine}</dd></>}
+        {d.price && <><dt>Price</dt><dd>{d.price}</dd></>}
+        {d.dishes?.length && <><dt>Ordered</dt><dd>{d.dishes.join(', ')}</dd></>}
+        {ranked.map(({list, rank}) => <><dt>Ranked</dt><dd><a class="u" href={`/rankings/${list.id}/`}>No. {rank}, {list.data.title}</a></dd></>)}
+        {otherVisits.map(v => <><dt>Also visited</dt><dd><a class="u" href={reviewUrl(v)}>{fmtDate(v.data.date, 'short')}{v.data.scoreText && ` — ${v.data.scoreText}`}</a></dd></>)}
+        {d.instagram && <><dt>Original</dt><dd><a class="u" href={d.instagram} target="_blank" rel="noopener">{d.video ? 'Video on Instagram ↗' : 'Instagram ↗'}</a></dd></>}
+      </dl>
+    </div>
+    <div class="photos">
+      {d.images.length
+        ? d.images.map((src, i) => (
+            <figure>
+              <img src={src} alt={i === 0 ? `Food at ${d.title}` : ''} width="1050" height="1400" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <figcaption>{i + 1}/{d.images.length}</figcaption>
+            </figure>
+          ))
+        : <div class="blank-big">{d.video && d.instagram ? <a class="u" href={d.instagram} target="_blank" rel="noopener">This one's a video. Watch it on Instagram ↗</a> : 'No photos'}</div>}
     </div>
   </article>
-
-  {nearby.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>More in {city.name}</h2>
-          <a class="more" href={cityUrl(d.city)}>All of {city.name} →</a>
-        </div>
-        <div class="grid">{nearby.map(r => <ReviewCard review={r} />)}</div>
-      </div>
-    </section>
-  )}
+  <nav class="pager" aria-label="More reviews">
+    {older ? <a href={reviewUrl(older)}><span class="label">← Before</span><b>{older.data.title}</b></a> : <span />}
+    {newer ? <a href={reviewUrl(newer)}><span class="label">After →</span><b>{newer.data.title}</b></a> : <span />}
+  </nav>
 </Base>

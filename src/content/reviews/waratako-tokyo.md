@@ -3,7 +3,6 @@ title: "WaraTako"
 city: "tokyo"
 date: "2024-12-12"
 score: null
-scoreExact: null
 categories: ["food"]
 images: []
 coords: [35.693399245957,139.7084061332]

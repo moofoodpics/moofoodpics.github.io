@@ -33,13 +33,18 @@ export const placeLabel = (r: Review) => {
   return c.country && c.country !== 'United States' ? `${c.name}, ${c.country}` : c.name;
 };
 
-export const fmtScore = (n: number) => (n >= 10 ? '10' : n.toFixed(1));
-export const scoreTone = (n: number) => (n >= 9 ? 'top' : n >= 8 ? 'good' : n >= 6.5 ? 'fair' : 'low');
-export const scoreWord = (n: number) =>
-  n >= 9 ? 'Exceptional' : n >= 8.5 ? 'Excellent' : n >= 8 ? 'Very good' : n >= 7 ? 'Good' : n >= 5 ? 'Mixed' : 'Skip it';
+// Scores are shown as written (Rahul likes his decimals), trimmed in tight spaces.
+export const scoreText = (r: Review, max = 6) => {
+  const raw = r.data.scoreText;
+  if (raw === null) return null;
+  return raw.length > max ? raw.slice(0, max) : raw;
+};
 
-export const fmtDate = (d: Date, style: 'long' | 'short' = 'long') =>
-  d.toLocaleDateString('en-US', style === 'long' ? {month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'} : {month: 'short', year: 'numeric', timeZone: 'UTC'});
+export const fmtDate = (d: Date, style: 'long' | 'short' | 'num' = 'long') =>
+  style === 'num'
+    ? `${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`
+    : d.toLocaleDateString('en-US', style === 'long' ? {month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'} : {month: 'short', year: 'numeric', timeZone: 'UTC'});
+export const pad = (n: number, w = 3) => String(n).padStart(w, '0');
 
 export const excerpt = (body = '', len = 150) => {
   const t = body.replace(/[#*_>`[\]]/g, '').replace(/\s+/g, ' ').trim();

@@ -9,18 +9,22 @@ const reviews = defineCollection({
     title: z.string(),
     city: z.string(),
     date: z.coerce.date(),
-    score: z.number().min(0).max(10).nullable().default(null),
-    scoreExact: z.string().nullable().default(null),
+    // Written exactly as you want it shown, e.g. "8.019191939393390330". Leave empty if unscored.
+    score: z.union([z.string(), z.number()]).nullable().default(null),
     categories: z.array(z.enum(['food', 'drinks'])).default(['food']),
     images: z.array(z.string()).default([]),
     coords: z.tuple([z.number(), z.number()]).nullable().default(null),
     approximateLocation: z.boolean().default(false),
     instagram: z.url().optional(),
+    instagramId: z.string().optional(),
     video: z.boolean().default(false),
     cuisine: z.string().optional(),
     price: z.enum(['$', '$$', '$$$', '$$$$']).optional(),
     dishes: z.array(z.string()).optional(),
     draft: z.boolean().default(false),
+  }).transform(d => {
+    const text = d.score === null || String(d.score).trim() === '' ? null : String(d.score).trim();
+    return {...d, scoreText: text, score: text === null ? null : Number(text)};
   }),
 });
 

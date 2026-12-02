@@ -1,144 +1,127 @@
 ---
 import Base from '../layouts/Base.astro';
-import ReviewCard from '../components/ReviewCard.astro';
-import RankRow from '../components/RankRow.astro';
-import {getReviews, getLists, getPosts, cityOf, cityUrl, reviewUrl, fmtDate, placeLabel} from '../lib/site';
+import IndexRows from '../components/IndexRows.astro';
+import Frame from '../components/Frame.astro';
 import {getEntry} from 'astro:content';
+import {getReviews, getLists, getPosts, cityOf, reviewUrl, placeLabel, scoreText, fmtDate, pad, type Review} from '../lib/site';
 
 const reviews = await getReviews();
 const lists = await getLists();
 const posts = await getPosts();
-const scored = reviews.filter(r => r.data.score !== null);
 
-// Hero: the three most recent reviews scoring 8.5+ that have photos.
-const heroPicks = scored.filter(r => r.data.score! >= 8.5 && r.data.images.length).slice(0, 3);
-const latest = reviews.filter(r => r.data.images.length && !heroPicks.includes(r)).slice(0, 8);
+// Hero: the five most recent reviews scoring 8.5 or more that have a photo.
+const hero = reviews.filter(r => (r.data.score ?? 0) >= 8.5 && r.data.images.length).slice(0, 5);
+const recent = reviews.slice(0, 12);
+const sheet = reviews.filter(r => r.data.images.length && !hero.includes(r)).slice(0, 8);
 
-const sf = lists[0];
-const sfItems = sf ? await Promise.all(sf.data.items.map(async i => ({review: (await getEntry(i.review))!, note: i.note}))) : [];
-
-const counts = new Map<string, number>();
-for (const r of reviews) counts.set(r.data.city, (counts.get(r.data.city) ?? 0) + 1);
-const topCities = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 14);
+const listData = await Promise.all(lists.map(async l => ({
+  l, items: (await Promise.all(l.data.items.slice(0, 5).map(i => getEntry(i.review)))) as Review[],
+})));
+const cities = new Set(reviews.map(r => r.data.city));
 const countries = new Set(reviews.map(r => cityOf(r.data.city).country).filter(Boolean));
 ---
-<Base>
-  <section class="hero">
-    <div class="wrap">
+<Base footer>
+  <section class="hero" aria-label="Recent favourites" data-hero>
+    {hero.map((r, i) => (
+      <figure class={i === 0 ? 'on' : ''} data-slide={i}>
+        <img src={r.data.images[0]} alt={`Food at ${r.data.title}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+      </figure>
+    ))}
+    <div class="over">
       <div>
-        <p class="kicker">Restaurant reviews · San Francisco &amp; beyond</p>
-        <h1 style="margin-top:18px">Where to eat, <em>scored</em> to the decimal.</h1>
-        <p class="lede">I'm Rahul. I eat out a lot, photograph everything, and give every place an honest score out of 10, from SF's best spots to street food in Tokyo.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="/rankings/sf-top-10/">See the SF Top 10 →</a>
-          <a class="btn" href="/reviews/">Browse all reviews</a>
-        </div>
-        <div class="stats">
-          <div><b>{reviews.length}</b><span>reviews</span></div>
-          <div><b>{counts.size}</b><span>cities</span></div>
-          <div><b>{countries.size}</b><span>countries</span></div>
-        </div>
-      </div>
-      <div class="mosaic">
-        {heroPicks.map((r, i) => (
-          <a href={reviewUrl(r)}>
-            <img src={r.data.images[0]} alt={`Food at ${r.data.title}`} loading="eager" fetchpriority={i === 0 ? 'high' : 'auto'} width="525" height="700" />
-            <span class="cap"><b>{r.data.title}</b>{placeLabel(r)} · {r.data.score!.toFixed(1)}/10</span>
-          </a>
+        {hero.map((r, i) => (
+          <div data-text={i} hidden={i !== 0}>
+            <p class="label" style="color:var(--fg-2)">Recently / {pad(i + 1, 2)}</p>
+            <h1>{r.data.title}</h1>
+            <p class="line">
+              <span>{placeLabel(r)}</span>
+              <span>{scoreText(r, 8)} / 10</span>
+              <span class="muted">{fmtDate(r.data.date, 'short')}</span>
+              <a class="u" href={reviewUrl(r)}>Read review ↗</a>
+            </p>
+          </div>
         ))}
+      </div>
+      <div class="count">
+        <button type="button" data-prev aria-label="Previous">←</button>
+        <span data-pos>1/{hero.length}</span>
+        <button type="button" data-next aria-label="Next">→</button>
       </div>
     </div>
   </section>
 
-  {sf && (
-    <section class="section dark">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="kicker">The list</p>
-            <h2 style="margin-top:10px">{sf.data.title}</h2>
-            <p>{sf.data.description}</p>
-          </div>
-          <a class="more" href={`/rankings/${sf.id}/`}>Full ranking →</a>
-        </div>
-        <div class="feature-list">
-          {sfItems.map((it, i) => <RankRow n={i + 1} review={it.review} note={it.note} />)}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Latest</p>
-          <h2 style="margin-top:10px">Recent reviews</h2>
-        </div>
-        <a class="more" href="/reviews/">All {reviews.length} reviews →</a>
-      </div>
-      <div class="grid">
-        {latest.map(r => <ReviewCard review={r} />)}
+  <section class="intro">
+    <p class="label">A food diary by Rahul</p>
+    <div>
+      <p class="big">Restaurants, cafés and street food, scored out of ten. Mostly in San Francisco, sometimes much further away.</p>
+      <div class="facts" style="margin-top:56px">
+        <div><b>{reviews.length}</b><span class="label">meals</span></div>
+        <div><b>{cities.size}</b><span class="label">cities</span></div>
+        <div><b>{countries.size}</b><span class="label">countries</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section-top"><h2>Lately</h2><a class="u" href="/reviews/">Full index ↗</a></div>
+    <IndexRows reviews={recent} />
+  </section>
+
+  <section class="section">
+    <div class="section-top"><h2>Lists</h2><a class="u" href="/rankings/">All lists ↗</a></div>
+    <div class="lists">
+      {listData.map(({l, items}) => (
+        <div class="list-col">
+          <p class="label">{l.data.items.length} places · updated {fmtDate(l.data.updated, 'num')}</p>
+          <h3><a href={`/rankings/${l.id}/`}>{l.data.title}</a></h3>
+          <ol>
+            {items.map((r, i) => (
+              <li><a href={reviewUrl(r)}><span class="k">{pad(i + 1, 2)}</span><span>{r.data.title}</span><span class="v">{scoreText(r) ?? '—'}</span></a></li>
+            ))}
+          </ol>
+          <a class="u" href={`/rankings/${l.id}/`}>See all {l.data.items.length} ↗</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-top"><h2>Contact sheet</h2><a class="u" href="/reviews/?view=grid">More photos ↗</a></div>
+    <div class="sheet">{sheet.map(r => <Frame review={r} />)}</div>
   </section>
 
   {posts.length > 0 && (
     <section class="section">
-      <div class="narrow">
-        <div class="section-head">
-          <div><p class="kicker">Journal</p><h2 style="margin-top:10px">Longer reads</h2></div>
-          <a class="more" href="/journal/">All posts →</a>
-        </div>
+      <div class="section-top"><h2>Journal</h2><a class="u" href="/journal/">All writing ↗</a></div>
+      <div class="posts">
         {posts.slice(0, 3).map(p => (
-          <a class="post-row" href={`/journal/${p.id}/`} style="grid-template-columns:1fr">
-            <div>
-              <p class="meta">{fmtDate(p.data.date)} {p.data.draft && <span class="tag draft">Draft</span>}</p>
-              <h2 style="margin-top:8px">{p.data.title}</h2>
-              <p>{p.data.description}</p>
-            </div>
+          <a class="post-link" href={`/journal/${p.id}/`}>
+            <span class="label">{fmtDate(p.data.date, 'num')}</span>
+            <div><h2>{p.data.title}{p.data.draft && <span class="draft">draft</span>}</h2><p>{p.data.description}</p></div>
           </a>
         ))}
       </div>
     </section>
   )}
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Rankings</p>
-          <h2 style="margin-top:10px">More lists</h2>
-        </div>
-        <a class="more" href="/rankings/">All rankings →</a>
-      </div>
-      <div class="list-cards">
-        {await Promise.all(lists.slice(1).map(async l => {
-          const thumbs = (await Promise.all(l.data.items.slice(0, 3).map(i => getEntry(i.review)))).map(r => r?.data.images[0]);
-          return (
-            <a class="list-card" href={`/rankings/${l.id}/`}>
-              <div class="thumbs">{thumbs.map(src => src && <img src={src} alt="" loading="lazy" />)}</div>
-              <div class="inner"><h3>{l.data.title}</h3><p>{l.data.description}</p></div>
-            </a>
-          );
-        }))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Places</p>
-          <h2 style="margin-top:10px">Eat by city</h2>
-        </div>
-        <a class="more" href="/map/">Open the map →</a>
-      </div>
-      <div class="places-strip">
-        {topCities.map(([id, n]) => <a class="place-pill" href={cityUrl(id)}>{cityOf(id).name} <span>{n}</span></a>)}
-        <a class="place-pill" href="/places/">All places →</a>
-      </div>
-    </div>
-  </section>
 </Base>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const texts = [...root.querySelectorAll<HTMLElement>('[data-text]')];
+    const pos = root.querySelector('[data-pos]')!;
+    let i = 0, timer = 0;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('on', k === i));
+      texts.forEach((t, k) => (t.hidden = k !== i));
+      pos.textContent = `${i + 1}/${slides.length}`;
+      // Load the next photo early so the fade never shows an empty frame.
+      slides[(i + 1) % slides.length].querySelector('img')!.loading = 'eager';
+    };
+    const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => go(i + 1), 7000); };
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { go(i - 1); auto(); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { go(i + 1); auto(); });
+    go(0); auto();
+  }
+</script>

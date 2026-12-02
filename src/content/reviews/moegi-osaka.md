@@ -2,8 +2,7 @@
 title: "Moegi"
 city: "osaka"
 date: "2025-01-07"
-score: 9.49
-scoreExact: "9.493"
+score: "9.493"
 categories: ["food"]
 images: []
 coords: [34.674,135.501]

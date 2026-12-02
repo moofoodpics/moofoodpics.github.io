@@ -1,0 +1,61 @@
+name: Sync Instagram
+# Checks @rahulfoodpics every 3 hours. Each new post becomes a review page, then the site republishes.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: instagram-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Fetch new posts
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node scripts/sync-instagram.mjs
+      - name: Commit and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing new."; exit 0; fi
+          git config user.name "moofoodpics bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/content public/food scripts/data
+          git commit -m "Add new Instagram posts"
+          git push
+          # Pushes made by this workflow don't trigger other workflows, so start the publish directly.
+          gh workflow run pages.yml --ref main
+
+  # Instagram tokens last 60 days. This renews it every week and saves the new one.
+  # Needs a SECRETS_PAT secret: a fine-grained GitHub token for this repo with "Secrets: read and write".
+  refresh-token:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 */3 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renew once a week (Mondays) or when run by hand
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 3 ]; }; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Renew Instagram token
+        if: steps.due.outputs.go == '1'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::SECRETS_PAT isn't set, so the Instagram token can't renew itself. It expires 60 days after it was made."; exit 0; fi
+          NEW=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN" | jq -r .access_token)
+          echo "::add-mask::$NEW"
+          if [ -z "$NEW" ] || [ "$NEW" = "null" ]; then echo "::error::Instagram didn't return a new token."; exit 1; fi
+          gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
+          echo "Instagram token renewed."

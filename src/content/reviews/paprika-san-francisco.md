@@ -2,8 +2,7 @@
 title: "Paprika"
 city: "san-francisco"
 date: "2024-03-01"
-score: 8.2
-scoreExact: "8.2"
+score: "8.2"
 categories: ["food","drinks"]
 images: ["/food/09afa151c074e5b5.webp","/food/674886ca93a4ea50.webp","/food/4adece230bf53f61.webp"]
 coords: [37.752302,-122.419175]

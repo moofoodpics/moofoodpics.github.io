@@ -2,8 +2,7 @@
 title: "Borough Market"
 city: "london"
 date: "2023-05-24"
-score: 9
-scoreExact: "9"
+score: "9"
 categories: ["food"]
 images: ["/food/30317507f09e4b7b.webp","/food/363614b64ef386ec.webp","/food/098cfb355648bf6b.webp"]
 coords: [51.505653825138,-0.090508916666667]

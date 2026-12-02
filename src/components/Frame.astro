@@ -1,0 +1,20 @@
+---
+// One photo with a caption, like a frame on a contact sheet.
+import {placeLabel, reviewUrl, scoreText, type Review} from '../lib/site';
+interface Props { review: Review; eager?: boolean; filterable?: boolean }
+const {review: r, eager = false, filterable = false} = Astro.props;
+const s = scoreText(r);
+---
+<a class="frame" href={reviewUrl(r)}
+  {...(filterable && {
+    'data-city': r.data.city, 'data-score': r.data.score ?? -1, 'data-date': r.data.date.getTime(),
+    'data-cats': r.data.categories.join(' '), 'data-text': `${r.data.title} ${placeLabel(r)} ${r.body ?? ''}`.toLowerCase(),
+  })}>
+  <div class="ph">
+    {r.data.images[0]
+      ? <img src={r.data.images[0]} alt="" width="525" height="700" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      : <span class="blank"><span>{r.data.video ? 'Video' : 'No photo'}</span><b>{r.data.title}</b></span>}
+  </div>
+  <div class="cap"><span>{r.data.title}</span><span>{s ?? '—'}</span></div>
+  <p class="sub">{placeLabel(r)}{r.data.draft && <span class="draft">draft</span>}</p>
+</a>

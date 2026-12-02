@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ReviewCard from '../../components/ReviewCard.astro';
-import RankRow from '../../components/RankRow.astro';
+import IndexRows from '../../components/IndexRows.astro';
+import Frame from '../../components/Frame.astro';
 import {getReviews, cityOf} from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -11,30 +11,24 @@ export async function getStaticPaths() {
 const {city: id} = Astro.params;
 const city = cityOf(id!);
 const reviews = (await getReviews()).filter(r => r.data.city === id);
-const best = reviews.filter(r => r.data.score !== null && r.data.categories.includes('food')).sort((a, b) => b.data.score! - a.data.score!).slice(0, 5);
+const best = reviews.filter(r => r.data.score !== null).sort((a, b) => b.data.score! - a.data.score!);
 const label = city.country && city.country !== 'United States' ? `${city.name}, ${city.country}` : city.name;
+const top = best.filter(r => r.data.images.length).slice(0, 4);
 ---
-<Base title={`Where to eat in ${city.name}`} description={`${reviews.length} restaurant reviews in ${label}, scored out of 10 by Rahul.`} image={reviews[0]?.data.images[0]}>
-  <header class="page-head">
-    <div class="wrap">
-      <nav class="crumbs"><a href="/places/">Places</a><span>/</span><span>{city.country}</span></nav>
-      <h1>{city.name}</h1>
-      <p class="lede">{reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} in {label}.</p>
-    </div>
+<Base title={`Where to eat in ${city.name}`} description={`${reviews.length} reviews in ${label}, scored out of ten by Rahul.`} image={reviews[0]?.data.images[0]}>
+  <header class="head">
+    <p class="label"><a href="/places/">Places</a> / {city.country}</p>
+    <h1>{city.name}</h1>
+    <p class="lede">{reviews.length} {reviews.length === 1 ? 'entry' : 'entries'}. <a class="u" href={`/map/?city=${id}`}>Map ↗</a></p>
   </header>
-  {best.length >= 3 && (
+  {top.length >= 3 && (
     <section class="section">
-      <div class="narrow">
-        <p class="kicker">Highest scores</p>
-        <h2 style="font-size:36px;margin:10px 0 16px">The best of {city.name}</h2>
-        {best.map((r, i) => <RankRow n={i + 1} review={r} />)}
-      </div>
+      <div class="section-top"><h2>Best here</h2></div>
+      <div class="sheet">{top.map(r => <Frame review={r} />)}</div>
     </section>
   )}
   <section class="section">
-    <div class="wrap">
-      <div class="section-head"><h2>Every review</h2><a class="more" href={`/map/?city=${id}`}>See on the map →</a></div>
-      <div class="grid">{reviews.map(r => <ReviewCard review={r} />)}</div>
-    </div>
+    <div class="section-top"><h2>By score</h2></div>
+    <IndexRows reviews={[...best, ...reviews.filter(r => r.data.score === null)]} />
   </section>
 </Base>

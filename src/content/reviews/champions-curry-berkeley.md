@@ -2,8 +2,7 @@
 title: "Champion’s Curry"
 city: "berkeley"
 date: "2022-11-21"
-score: 8.5
-scoreExact: "8.5"
+score: "8.5"
 categories: ["food"]
 images: ["/food/0aa3be6bfa11c2c9.webp"]
 coords: [37.872689,-122.273335]

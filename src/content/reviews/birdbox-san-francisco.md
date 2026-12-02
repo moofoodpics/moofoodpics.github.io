@@ -2,8 +2,7 @@
 title: "Birdbox"
 city: "san-francisco"
 date: "2024-04-08"
-score: 5.5
-scoreExact: "5.5"
+score: "5.5"
 categories: ["food"]
 images: ["/food/7a41e5426fac93eb.webp"]
 coords: [37.778689,-122.437332]

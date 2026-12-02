@@ -2,8 +2,7 @@
 title: "Asian Box"
 city: "san-francisco"
 date: "2023-07-18"
-score: 5
-scoreExact: "5"
+score: "5"
 categories: ["food"]
 images: ["/food/3485647086f7a11a.webp"]
 coords: [37.8005669,-122.436793]

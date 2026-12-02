@@ -2,8 +2,7 @@
 title: "Molinari Delicatessen"
 city: "san-francisco"
 date: "2022-07-22"
-score: 7.3
-scoreExact: "7.3"
+score: "7.3"
 categories: ["food"]
 images: ["/food/9d490efef5c13466.webp"]
 coords: [37.7984969,-122.4078707]

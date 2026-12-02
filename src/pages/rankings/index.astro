@@ -1,32 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {getEntry} from 'astro:content';
-import {getLists, fmtDate} from '../../lib/site';
+import {getLists, fmtDate, reviewUrl, scoreText, pad, type Review} from '../../lib/site';
 const lists = await getLists();
-const cards = await Promise.all(lists.map(async l => ({
-  l, thumbs: (await Promise.all(l.data.items.slice(0, 3).map(i => getEntry(i.review)))).map(r => r?.data.images[0]),
-})));
+const data = await Promise.all(lists.map(async l => ({l, items: (await Promise.all(l.data.items.map(i => getEntry(i.review)))) as Review[]})));
 ---
-<Base title="Rankings" description="Rahul's ranked lists: the SF Top 10, the best meals abroad, and more.">
-  <header class="page-head">
-    <div class="wrap">
-      <p class="kicker">Rankings</p>
-      <h1>The lists</h1>
-      <p class="lede">The places I'd actually send you to, in order.</p>
-    </div>
+<Base title="Lists" description="Rahul's ranked lists: San Francisco's top ten, the best meals abroad, and more.">
+  <header class="head">
+    <p class="label">Lists</p>
+    <h1>In order of preference.</h1>
   </header>
-  <div class="wrap" style="padding-top:48px">
-    <div class="list-cards">
-      {cards.map(({l, thumbs}) => (
-        <a class="list-card" href={`/rankings/${l.id}/`}>
-          <div class="thumbs">{thumbs.map(src => src && <img src={src} alt="" loading="lazy" />)}</div>
-          <div class="inner">
-            <p class="meta">{l.data.items.length} places · Updated {fmtDate(l.data.updated, 'short')} {l.data.draft && <span class="tag draft">Draft</span>}</p>
-            <h3 style="margin-top:8px">{l.data.title}</h3>
-            <p>{l.data.description}</p>
-          </div>
-        </a>
+  <section class="section">
+    <div class="lists">
+      {data.map(({l, items}) => (
+        <div class="list-col">
+          <p class="label">{items.length} places · updated {fmtDate(l.data.updated, 'num')}{l.data.draft && <span class="draft">draft</span>}</p>
+          <h3><a href={`/rankings/${l.id}/`}>{l.data.title}</a></h3>
+          <ol>{items.map((r, i) => <li><a href={reviewUrl(r)}><span class="k">{pad(i + 1, 2)}</span><span>{r.data.title}</span><span class="v">{scoreText(r) ?? '—'}</span></a></li>)}</ol>
+          <a class="u" href={`/rankings/${l.id}/`}>Read the list ↗</a>
+        </div>
       ))}
     </div>
-  </div>
+  </section>
 </Base>

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ReviewCard from '../../components/ReviewCard.astro';
+import Frame from '../../components/Frame.astro';
 import {getEntries, render} from 'astro:content';
 import {getPosts, fmtDate, SITE} from '../../lib/site';
 
@@ -12,22 +12,17 @@ const {Content} = await render(post);
 const mentioned = await getEntries(post.data.reviews);
 ---
 <Base title={post.data.title} description={post.data.description} image={post.data.cover} type="article">
-  <article>
-    <header class="post-head narrow">
-      <p class="kicker"><a href="/journal/" style="text-decoration:none">Journal</a></p>
-      <h1>{post.data.title}</h1>
-      <p class="lede">{post.data.description}</p>
-      <p class="meta" style="margin-top:20px">By {SITE.author} · {fmtDate(post.data.date)} {post.data.draft && <span class="tag draft">Draft</span>}</p>
-    </header>
-    {post.data.cover && <img class="post-cover" src={post.data.cover} alt="" />}
-    <div class="narrow prose"><Content /></div>
-  </article>
+  <header class="head">
+    <p class="label"><a href="/journal/">Journal</a> / {fmtDate(post.data.date)} / {SITE.author}{post.data.draft && <span class="draft">draft</span>}</p>
+    <h1 style="max-width:16ch">{post.data.title}</h1>
+    <p class="lede">{post.data.description}</p>
+  </header>
+  {post.data.cover && <img class="post-cover" src={post.data.cover} alt="" />}
+  <article class="article"><div class="prose"><Content /></div></article>
   {mentioned.length > 0 && (
-    <section class="section" style="margin-top:48px">
-      <div class="wrap">
-        <div class="section-head"><h2>Places in this post</h2></div>
-        <div class="grid">{mentioned.map(r => <ReviewCard review={r} />)}</div>
-      </div>
+    <section class="section">
+      <div class="section-top"><h2>Mentioned</h2></div>
+      <div class="sheet">{mentioned.map(r => <Frame review={r} />)}</div>
     </section>
   )}
 </Base>

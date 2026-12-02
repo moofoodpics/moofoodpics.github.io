@@ -3,7 +3,6 @@ title: "The Matcha Tokyo"
 city: "tokyo"
 date: "2024-12-11"
 score: null
-scoreExact: null
 categories: ["drinks"]
 images: []
 coords: [35.689015060902,139.70213502645]

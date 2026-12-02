@@ -1,65 +1,63 @@
 # moofoodpics
 
-Rahul's food blog: restaurant reviews, rankings and food writing, built with [Astro](https://astro.build).
-It goes live on GitHub Pages every time `main` is updated.
+Rahul's food diary: restaurant reviews, lists and longer writing. Built with [Astro](https://astro.build)
+and published on GitHub Pages every time `main` changes.
 
-## Run it on your computer
+## Editing (no code)
+
+Use **Pages CMS**: go to <https://app.pagescms.org>, sign in with GitHub, install its GitHub App on
+this repository when asked, and open `moofoodpics.github.io`. You'll see three sections:
+
+- **Reviews**: every place, as a sortable list (place, city, score, date). Open one to change the score,
+  write the review, add what you ordered, swap photos, or hide it as a draft.
+- **Journal**: longer posts. New posts start as drafts. Untick *draft* when it's ready.
+- **Lists**: rankings like the SF Top 10. Reorder the places to change the ranking.
+
+Each save is a commit to `main`, and the site updates about two minutes later.
+The editor's setup lives in `.pages.yml`.
+
+## Instagram sync
+
+`.github/workflows/instagram-sync.yml` checks @rahulfoodpics every 3 hours. Each new post becomes a review
+page with its photos, caption and score, and the site republishes on its own.
+
+To get the most out of it, write captions like this:
+
+```
+Destapas - 9.001/10
+the piquillo peppers were unreal...
+```
+
+- **First line:** the place name. A post without one is saved as a hidden draft, so name it in the editor.
+- **Score:** anything like `8.7/10`.
+- **City:** mention it anywhere (`SF`, `Tokyo`, `📍 Oakland`). If there's none, San Francisco is assumed.
+
+### One-time setup
+
+1. **Instagram token.** Create an app at <https://developers.facebook.com/apps> (type *Business*), add the
+   **Instagram** product, choose *API setup with Instagram login*, add @rahulfoodpics, and generate an
+   access token.
+2. In this repo on GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+   Name it `IG_TOKEN` and paste the token.
+3. **Automatic token renewal** (tokens expire after 60 days): create a fine-grained token at
+   <https://github.com/settings/personal-access-tokens/new> for this repository only, with
+   **Secrets: Read and write**. Save it as a second secret called `SECRETS_PAT`.
+4. **Actions → Sync Instagram → Run workflow** to test it.
+
+Posts from before 8 September 2026 came from the original export and are skipped
+(see `scripts/data/instagram-sync.json`).
+
+## Running it on your computer
 
 ```sh
 npm ci
-npm run dev        # http://localhost:4321
+npm run dev        # http://localhost:4321. Drafts are visible here, never on the live site.
 ```
 
-Drafts (`draft: true`) show up while you preview locally, but never on the live site.
+## Files
 
-## Writing
-
-Everything you write is a Markdown file in `src/content/`. Edit the file, push, and the site updates.
-
-### A review: `src/content/reviews/<name>.md`
-
-```md
----
-title: "Marufuku Ramen"
-city: "san-francisco"        # an id from src/data/cities.json
-date: 2026-12-01
-score: 9.5                   # what the site shows (rounded)
-scoreExact: "9.5"            # optional, your full-precision score
-categories: ["food"]         # food and/or drinks
-images: ["/food/abc.webp"]   # put photos in public/food/
-coords: [37.785, -122.43]    # [lat, lng], optional
-cuisine: "Ramen"             # optional
-price: "$$"                  # optional: $, $$, $$$ or $$$$
-dishes: ["Hakata tonkotsu"]  # optional
-instagram: "https://www.instagram.com/p/..."   # optional
----
-
-Write as much as you like here. Markdown works: **bold**, ## headings, lists, links.
-```
-
-### A journal post: `src/content/posts/<name>.md`
-
-```md
----
-title: "48 hours eating in Tokyo"
-description: "One line that shows up on the journal page and in link previews."
-date: 2026-12-01
-cover: "/food/abc.webp"      # optional
-reviews: ["moegi-osaka"]     # optional: reviews to link at the bottom
-draft: true                  # remove when it's ready to publish
----
-```
-
-### A ranking: `src/content/lists/<name>.md`
-
-Each item points to a review file by name (without `.md`), and can have a one-line `note`.
-The order of the items is the ranking.
-
-### A new city
-
-Add it to `src/data/cities.json`.
-
-## Importing from Instagram
-
-`scripts/data/instagram-export.json` is the original Instagram export. `npm run import-reviews` creates
-a review file for any entry that doesn't have one yet. It never overwrites a review you've edited.
+- `src/content/reviews/*.md`: one file per review. The text below the `---` block is the review.
+- `src/content/posts/*.md`: journal posts.
+- `src/content/lists/*.md`: rankings. Each item names a review file (without `.md`).
+- `src/data/cities.json`: cities. Add one here before using it.
+- `public/food/`: photos.

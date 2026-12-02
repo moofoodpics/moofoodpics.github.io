@@ -2,8 +2,7 @@
 title: "Alamo Square Seafood Grill"
 city: "san-francisco"
 date: "2022-12-14"
-score: 4.8
-scoreExact: "4.8"
+score: "4.8"
 categories: ["food"]
 images: ["/food/71b89fbf37773753.webp","/food/728ebaa2e7f9e17b.webp"]
 coords: [37.773478,-122.434609]

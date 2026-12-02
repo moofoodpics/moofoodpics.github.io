@@ -3,7 +3,6 @@ title: "Trestle"
 city: "san-francisco"
 date: "2025-08-28"
 score: null
-scoreExact: null
 categories: ["food"]
 images: ["/food/5e245082596321d8.webp","/food/7692561a8178965a.webp","/food/f7504b78ae8b27c9.webp","/food/15e23d31c8e7d62f.webp","/food/008bc70ec8ac4863.webp","/food/9f320ecae184a8c6.webp","/food/857204e21e2bf632.webp","/food/8cfd8b3ad9e7816b.webp"]
 coords: [37.7961962,-122.4045409]

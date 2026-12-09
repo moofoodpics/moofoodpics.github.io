@@ -38,6 +38,14 @@ async function mediaUrl() {
   const kind = TOKEN.startsWith('EAA') ? 'Facebook-style' : TOKEN.startsWith('IG') ? 'Instagram-style' : 'unrecognized';
   console.log(`Token looks ${kind} (${TOKEN.length} characters).`);
   const errors = [];
+  // The account's numeric ID (repo variable IG_USER_ID) skips the lookup through Facebook Pages,
+  // which needs a Pages permission the unified-login token doesn't carry.
+  const id = (process.env.IG_USER_ID ?? '').trim();
+  if (id && kind === 'Facebook-style') {
+    const ig = await get(withToken(`${FB_API}/${id}?fields=id,username`));
+    console.log(`Reading @${ig.username} through Facebook.`);
+    return `${FB_API}/${id}/media`;
+  }
   if (kind !== 'Facebook-style') {
     try { await get(withToken(`${IG_API}/me?fields=id,username`)); return `${IG_API}/me/media`; }
     catch (e) { errors.push(e.message); }
@@ -59,6 +67,7 @@ async function mediaUrl() {
     const perms = await get(withToken(`${FB_API}/me/permissions`)).catch(() => null);
     if (perms) {
       const by = s => perms.data.filter(p => p.status === s).map(p => p.permission).join(', ') || 'none';
+      if (!id) errors.push('fix: set the repo variable IG_USER_ID to the account\'s numeric Instagram ID');
       errors.push(`token permissions granted: ${by('granted')}; declined: ${by('declined')}`);
     }
   }

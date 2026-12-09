@@ -23,6 +23,7 @@ jobs:
       - name: Fetch new posts
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
         run: node scripts/sync-instagram.mjs
       - name: Commit and republish
         env:

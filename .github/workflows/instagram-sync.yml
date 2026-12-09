@@ -54,6 +54,8 @@ jobs:
           GH_TOKEN: ${{ secrets.SECRETS_PAT }}
         run: |
           if [ -z "$GH_TOKEN" ]; then echo "::warning::SECRETS_PAT isn't set, so the Instagram token can't renew itself. It expires 60 days after it was made."; exit 0; fi
+          IG_TOKEN=$(printf %s "$IG_TOKEN" | tr -d '[:space:]"')
+          case "$IG_TOKEN" in EAA*) echo "::warning::This is a Facebook-style token, which can't be renewed here. Make a new one in the Meta app before it expires (about 60 days)."; exit 0;; esac
           NEW=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN" | jq -r .access_token)
           echo "::add-mask::$NEW"
           if [ -z "$NEW" ] || [ "$NEW" = "null" ]; then echo "::error::Instagram didn't return a new token."; exit 1; fi

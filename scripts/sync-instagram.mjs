@@ -12,9 +12,11 @@ import {fileURLToPath} from 'node:url';
 import sharp from 'sharp';
 import {root, cities, slugify, scoreFromCaption, cityFromCaption, cleanBody, titleFromCaption, frontmatter} from './lib/caption.mjs';
 
-const TOKEN = process.env.IG_TOKEN;
+// Tolerate a secret pasted with spaces, quotes, line breaks or a "Bearer " prefix.
+const TOKEN = (process.env.IG_TOKEN ?? '').trim().replace(/^bearer\s+/i, '').replace(/^["']|["']$/g, '').trim();
 if (!TOKEN) { console.log('::warning::IG_TOKEN is not set yet, so Instagram sync is skipped.'); process.exit(0); }
-const API = process.env.IG_API ?? 'https://graph.instagram.com';
+const IG_API = 'https://graph.instagram.com';
+const FB_API = 'https://graph.facebook.com/v23.0';
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}';
 const statePath = new URL('scripts/data/instagram-sync.json', root);
 const state = JSON.parse(readFileSync(statePath, 'utf8'));
@@ -23,15 +25,43 @@ const since = new Date(state.since);
 
 async function get(url) {
   const res = await fetch(url);
-  const body = await res.json();
-  if (!res.ok) throw new Error(`Instagram API ${res.status}: ${body.error?.message ?? 'unknown error'}`);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`${new URL(url).host} ${res.status}: ${body.error?.message ?? 'unknown error'}`);
   return body;
+}
+const withToken = (url) => `${url}${url.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(TOKEN)}`;
+
+// Meta hands out two kinds of token. Instagram Login tokens (IG…) read graph.instagram.com/me/media.
+// Facebook Login tokens (EAA…, from the newer "unified login" setup) read the Instagram account
+// through the Facebook Page it's linked to, on graph.facebook.com. Try both and use whichever works.
+async function mediaUrl() {
+  const kind = TOKEN.startsWith('EAA') ? 'Facebook-style' : TOKEN.startsWith('IG') ? 'Instagram-style' : 'unrecognized';
+  console.log(`Token looks ${kind} (${TOKEN.length} characters).`);
+  const errors = [];
+  if (kind !== 'Facebook-style') {
+    try { await get(withToken(`${IG_API}/me?fields=id,username`)); return `${IG_API}/me/media`; }
+    catch (e) { errors.push(e.message); }
+  }
+  try {
+    const me = await get(withToken(`${FB_API}/me?fields=instagram_business_account{id,username}`)).catch(() => ({}));
+    let ig = me.instagram_business_account;
+    if (!ig) {
+      const pages = await get(withToken(`${FB_API}/me/accounts?fields=name,instagram_business_account{id,username}&limit=100`));
+      const linked = pages.data.filter(p => p.instagram_business_account).map(p => p.instagram_business_account);
+      ig = linked.find(a => a.username === 'rahulfoodpics') ?? linked[0];
+      if (!ig) throw new Error(`no Instagram account is linked to the ${pages.data.length} Facebook Page(s) this token can see`);
+    }
+    console.log(`Reading @${ig.username} through Facebook.`);
+    return `${FB_API}/${ig.id}/media`;
+  } catch (e) { errors.push(e.message); }
+  if (kind === 'Facebook-style') errors.unshift('skipped graph.instagram.com for a Facebook-style token');
+  throw new Error(`The Instagram token didn't work with either API:\n  - ${errors.join('\n  - ')}`);
 }
 
 // Newest first; stop paging once posts are older than the import cutoff.
 async function fetchNew() {
   const out = [];
-  let url = `${API}/me/media?fields=${encodeURIComponent(FIELDS)}&limit=50&access_token=${TOKEN}`;
+  let url = withToken(`${await mediaUrl()}?fields=${encodeURIComponent(FIELDS)}&limit=50`);
   while (url) {
     const page = await get(url);
     for (const m of page.data) {

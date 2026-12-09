@@ -12,4 +12,4 @@ instagramId: "18097595408160387"
 video: true
 ---
 
-FIRST CAPPUCCINO IN CDMX  comment what type of content you wanna see
+First cappuccino of the trip.

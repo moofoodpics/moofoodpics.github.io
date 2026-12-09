@@ -59,17 +59,18 @@ export const TYPES = {
 export type ReviewType = keyof typeof TYPES;
 
 // Entry numbers run separately for food and cafés, oldest = 001, like pages in a diary.
-let numbers: Map<string, number> | undefined;
+// Built once and shared: pages render in parallel, so every caller awaits the same promise.
+let numbers: Promise<Map<string, number>> | undefined;
 export async function entryNo(r: Review) {
-  if (!numbers) {
-    numbers = new Map();
-    const all = await getReviews();
+  numbers ??= getReviews().then(all => {
+    const m = new Map<string, number>();
     for (const t of Object.keys(TYPES)) {
       const list = all.filter(x => x.data.type === t);
-      list.forEach((x, i) => numbers!.set(x.id, list.length - i));
+      list.forEach((x, i) => m.set(x.id, list.length - i));
     }
-  }
-  return numbers.get(r.id)!;
+    return m;
+  });
+  return (await numbers).get(r.id)!;
 }
 export const cityUrl = (id: string) => `/places/${id}/`;
 

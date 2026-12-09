@@ -120,7 +120,7 @@ const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[
       if (e.key === 'ArrowUp') { e.preventDefault(); all[Math.max(i - 1, 0)].focus(); }
     });
     box.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
-    document.addEventListener('click', e => { if (!box.contains(e.target as Node)) close(); });
+    document.addEventListener("click", e => { if (!box.contains(e.target as Node) || e.target === box) close(); });
     sel.hidden = true;
     sel.before(box);
     box.append(btn, menu, sel);

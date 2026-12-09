@@ -20,7 +20,7 @@ export function scoreFromCaption(caption) {
 }
 
 // Aliases people actually write in captions.
-const ALIASES = {sf: 'san-francisco', nyc: 'new-york', 'new york city': 'new-york', la: 'los-angeles', sj: 'south-bay', 'san jose': 'south-bay', sunnyvale: 'south-bay', 'palo alto': 'south-bay', 'santa clara': 'south-bay', oc: 'orange-county'};
+const ALIASES = {sf: 'san-francisco', nyc: 'new-york', 'new york city': 'new-york', la: 'los-angeles', sj: 'south-bay', 'san jose': 'south-bay', sunnyvale: 'south-bay', 'palo alto': 'south-bay', 'santa clara': 'south-bay', oc: 'orange-county', cdmx: 'mexico-city', 'ciudad de mexico': 'mexico-city'};
 
 export function cityFromCaption(caption, fallback = 'san-francisco') {
   const text = ` ${caption.toLowerCase().replace(/[#📍@]/g, ' ')} `;

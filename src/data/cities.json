@@ -180,6 +180,16 @@
     "zoom": 10.8
   },
   {
+    "id": "mexico-city",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "center": [
+      -99.158,
+      19.425
+    ],
+    "zoom": 12.6
+  },
+  {
     "id": "tokyo",
     "name": "Tokyo",
     "country": "Japan",

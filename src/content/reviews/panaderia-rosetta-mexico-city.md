@@ -1,12 +1,12 @@
 ---
-title: "panaderia rosetta"
-city: "san-francisco"
+title: "Panadería Rosetta"
+city: "mexico-city"
 date: "2026-11-22"
 score: null
 type: "food"
 images: ["/food/dbd930a1b6af7dcb.webp"]
-coords: [37.777,-122.435]
-approximateLocation: true
+coords: [19.41997,-99.16061]
+approximateLocation: false
 instagram: "https://www.instagram.com/reel/DgDULPdgvZe/"
 instagramId: "18122009869989076"
 video: true

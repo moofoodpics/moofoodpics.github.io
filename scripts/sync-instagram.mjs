@@ -53,7 +53,15 @@ async function mediaUrl() {
     }
     console.log(`Reading @${ig.username} through Facebook.`);
     return `${FB_API}/${ig.id}/media`;
-  } catch (e) { errors.push(e.message); }
+  } catch (e) {
+    errors.push(e.message);
+    // Say which permissions the token carries, so it's clear what to tick when making a new one.
+    const perms = await get(withToken(`${FB_API}/me/permissions`)).catch(() => null);
+    if (perms) {
+      const by = s => perms.data.filter(p => p.status === s).map(p => p.permission).join(', ') || 'none';
+      errors.push(`token permissions granted: ${by('granted')}; declined: ${by('declined')}`);
+    }
+  }
   if (kind === 'Facebook-style') errors.unshift('skipped graph.instagram.com for a Facebook-style token');
   throw new Error(`The Instagram token didn't work with either API:\n  - ${errors.join('\n  - ')}`);
 }

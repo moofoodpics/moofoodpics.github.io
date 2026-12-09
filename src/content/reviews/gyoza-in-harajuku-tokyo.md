@@ -2,7 +2,7 @@
 title: "Gyoza in Harajuku"
 city: "tokyo"
 date: "2025-04-21"
-score: null
+score: "7.9"
 type: "food"
 images: []
 coords: [35.664036,139.698211]

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {render} from 'astro:content';
-import {getReviews, getLists, cityOf, cityUrl, fmtDate, reviewUrl, excerpt, pad, entryNo, TYPES, SITE, type Review} from '../../lib/site';
+import {getReviews, getLists, cityOf, cityUrl, fmtDate, reviewUrl, excerpt, pad, entryNo, TYPES, SITE, listUrl, type Review} from '../../lib/site';
 
 export async function getStaticPaths() {
   // "Before" and "After" stay within the same type, so cafés link to cafés.
@@ -20,7 +20,7 @@ const {Content} = await render(review);
 const city = cityOf(d.city);
 const all = await getReviews();
 const otherVisits = all.filter(r => r.id !== review.id && r.data.title === d.title && r.data.city === d.city);
-const ranked = (await getLists()).flatMap(l => {
+const ranked = (await getLists()).filter(l => l.data.type === 'food').flatMap(l => {
   const i = l.data.items.findIndex(it => it.review.id === review.id);
   return i >= 0 ? [{list: l, rank: i + 1}] : [];
 });
@@ -54,7 +54,7 @@ const jsonLd = {
         {d.cuisine && <><dt>Cuisine</dt><dd>{d.cuisine}</dd></>}
         {d.price && <><dt>Price</dt><dd>{d.price}</dd></>}
         {d.dishes?.length && <><dt>Ordered</dt><dd>{d.dishes.join(', ')}</dd></>}
-        {ranked.map(({list, rank}) => <><dt>Ranked</dt><dd><a class="u" href={`/rankings/${list.id}/`}>No. {rank}, {list.data.title}</a></dd></>)}
+        {ranked.map(({list, rank}) => <><dt>Ranked</dt><dd><a class="u" href={listUrl(list)}>No. {rank}, {list.data.title}</a></dd></>)}
         {otherVisits.map(v => <><dt>Also visited</dt><dd><a class="u" href={reviewUrl(v)}>{fmtDate(v.data.date, 'short')}{v.data.scoreText && ` — ${v.data.scoreText}`}</a></dd></>)}
         {d.instagram && <><dt>Original</dt><dd><a class="u" href={d.instagram} target="_blank" rel="noopener">{d.video ? 'Video on Instagram ↗' : 'Instagram ↗'}</a></dd></>}
       </dl>

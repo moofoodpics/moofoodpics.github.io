@@ -1,13 +1,13 @@
 ---
-// The full, filterable index for one type of review (food or cafés).
+// The full, filterable index of every review, food and cafés together.
 import Base from '../layouts/Base.astro';
 import IndexRows from './IndexRows.astro';
 import Frame from './Frame.astro';
 import {getReviews, cityOf, TYPES, type ReviewType} from '../lib/site';
-interface Props { type: ReviewType; title: string; heading: string; description: string }
-const {type, title, heading, description} = Astro.props;
-const reviews = (await getReviews()).filter(r => r.data.type === type);
-const other = type === 'food' ? 'cafe' : 'food';
+interface Props { title: string; heading: string; description: string }
+const {title, heading, description} = Astro.props;
+const reviews = await getReviews();
+const count = (t: ReviewType) => reviews.filter(r => r.data.type === t).length;
 const byCountry = new Map<string, {id: string; name: string; n: number}[]>();
 for (const id of new Set(reviews.map(r => r.data.city))) {
   const c = cityOf(id);
@@ -17,26 +17,30 @@ const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[
 ---
 <Base title={title} description={description}>
   <header class="head">
-    <p class="label">{TYPES[type].label} · {reviews.length} entries · <a class="u" href={TYPES[other].url}>{TYPES[other].label} ↗</a></p>
+    <p class="label">Index · {reviews.length} entries · <a class="u" href="/map/">Map ↗</a> · <a class="u" href="/places/">By city ↗</a></p>
     <h1 set:html={heading} />
   </header>
   <div class="wrap">
     <form class="controls" role="search" onsubmit="return false">
+      <div class="toggle" role="group" aria-label="Type">
+        <button type="button" data-type-btn="" aria-pressed="true">All</button>
+        {(Object.keys(TYPES) as ReviewType[]).map(t => <button type="button" data-type-btn={t} aria-pressed="false">{TYPES[t].label} {count(t)}</button>)}
+      </div>
       <label class="sr-only" for="city">City</label>
-      <select id="city">
+      <select id="city" data-pick="wide">
         <option value="">Every city</option>
         {groups.map(([country, list]) => (
           <optgroup label={country}>{list.sort((a, b) => b.n - a.n).map(c => <option value={c.id}>{c.name} ({c.n})</option>)}</optgroup>
         ))}
       </select>
       <label class="sr-only" for="sort">Sort</label>
-      <select id="sort">
+      <select id="sort" data-pick>
         <option value="new">Newest first</option>
         <option value="best">Highest score</option>
         <option value="worst">Lowest score</option>
       </select>
       <label class="sr-only" for="q">Search</label>
-      <input id="q" type="search" placeholder={type === 'food' ? 'Search a place or dish' : 'Search a café or drink'} autocomplete="off" />
+      <input id="q" type="search" placeholder="Search a place, dish or drink" autocomplete="off" />
       <div class="toggle spacer" role="group" aria-label="View">
         <button type="button" data-view="list" aria-pressed="true">List</button>
         <button type="button" data-view="grid" aria-pressed="false">Photos</button>
@@ -54,12 +58,76 @@ const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[
   const sort = document.getElementById('sort') as HTMLSelectElement;
   const count = document.querySelector('.count-line')!;
   const none = document.getElementById('none')!;
+  const typeBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-type-btn]')];
+  let type = '';
   const views = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const panes = {list: document.querySelector<HTMLElement>('[data-pane=list]')!, grid: document.querySelector<HTMLElement>('[data-pane=grid]')!};
   const params = new URLSearchParams(location.search);
   let view = params.get('view') === 'grid' ? 'grid' : 'list';
+  if (typeBtns.some(b => b.dataset.typeBtn === params.get('type'))) type = params.get('type')!;
   if (params.get('city') && [...city.options].some(o => o.value === params.get('city'))) city.value = params.get('city')!;
   if (params.get('sort')) sort.value = params.get('sort')!;
+
+  // Styled dropdowns in place of the browser's own select menus. The select stays as the source of truth.
+  const pickers: (() => void)[] = [];
+  for (const sel of document.querySelectorAll<HTMLSelectElement>('select[data-pick]')) {
+    const box = document.createElement('div');
+    box.className = 'pick' + (sel.dataset.pick === 'wide' ? ' wide' : '');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const menu = document.createElement('div');
+    menu.className = 'pick-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.hidden = true;
+    const opt = (o: HTMLOptionElement) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'option');
+      b.dataset.value = o.value;
+      const m = o.text.match(/^(.*) \((\d+)\)$/);
+      if (m) { b.textContent = m[1]; const n = document.createElement('small'); n.textContent = m[2]; b.append(n); } else b.textContent = o.text;
+      b.addEventListener('click', () => { sel.value = o.value; sel.dispatchEvent(new Event('change')); close(); btn.focus(); });
+      return b;
+    };
+    for (const child of sel.children) {
+      if (child instanceof HTMLOptGroupElement) {
+        const g = document.createElement('div');
+        g.className = 'pick-group';
+        const h = document.createElement('p');
+        h.textContent = child.label;
+        g.append(h, ...[...child.children].map(o => opt(o as HTMLOptionElement)));
+        menu.append(g);
+      } else menu.append(opt(child as HTMLOptionElement));
+    }
+    const sync = () => {
+      btn.textContent = sel.selectedOptions[0]?.text.replace(/ \(\d+\)$/, '') ?? '';
+      menu.querySelectorAll<HTMLElement>('[role=option]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.value === sel.value)));
+    };
+    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => {
+      const open = menu.hidden;
+      document.querySelectorAll<HTMLElement>('.pick-menu').forEach(m => m.hidden = true);
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) menu.querySelector<HTMLElement>('[aria-selected=true]')?.focus();
+    });
+    menu.addEventListener('keydown', e => {
+      const all = [...menu.querySelectorAll<HTMLElement>('[role=option]')];
+      const i = all.indexOf(document.activeElement as HTMLElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); all[Math.min(i + 1, all.length - 1)].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); all[Math.max(i - 1, 0)].focus(); }
+    });
+    box.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+    document.addEventListener('click', e => { if (!box.contains(e.target as Node)) close(); });
+    sel.hidden = true;
+    sel.before(box);
+    box.append(btn, menu, sel);
+    sel.addEventListener('change', sync);
+    pickers.push(sync);
+  }
+  pickers.forEach(s => s());
 
   function apply() {
     const term = q.value.trim().toLowerCase();
@@ -73,7 +141,7 @@ const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[
         : (+a.dataset.score! < 0 ? 99 : +a.dataset.score!) - (+b.dataset.score! < 0 ? 99 : +b.dataset.score!));
       let n = 0;
       for (const el of items) {
-        const ok = (!city.value || el.dataset.city === city.value) && (!term || el.dataset.text!.includes(term));
+        const ok = (!type || el.dataset.type === type) && (!city.value || el.dataset.city === city.value) && (!term || el.dataset.text!.includes(term));
         el.hidden = !ok;
         if (ok) n++;
         parent.append(el);
@@ -82,10 +150,12 @@ const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[
     }
     panes.list.hidden = view !== 'list';
     panes.grid.hidden = view !== 'grid';
+    typeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.typeBtn === type)));
     views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     count.textContent = `${shown} ${shown === 1 ? 'entry' : 'entries'}`;
     none.hidden = shown > 0;
     const p = new URLSearchParams();
+    if (type) p.set('type', type);
     if (city.value) p.set('city', city.value);
     if (sort.value !== 'new') p.set('sort', sort.value);
     if (view !== 'list') p.set('view', view);
@@ -93,6 +163,7 @@ const groups = [...byCountry].sort((a, b) => (a[0] === 'United States' ? -1 : b[
   }
   q.addEventListener('input', apply);
   [city, sort].forEach(el => el.addEventListener('change', apply));
+  typeBtns.forEach(b => b.addEventListener('click', () => { type = b.dataset.typeBtn!; apply(); }));
   views.forEach(b => b.addEventListener('click', () => { view = b.dataset.view!; apply(); }));
   apply();
 </script>

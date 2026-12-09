@@ -2,7 +2,7 @@
 title: "Copra"
 city: "san-francisco"
 date: "2025-07-30"
-score: "8.417282"
+score: "8.1"
 type: "food"
 images: []
 coords: [37.78535,-122.43284]

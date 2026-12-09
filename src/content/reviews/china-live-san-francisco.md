@@ -2,7 +2,7 @@
 title: "China Live"
 city: "san-francisco"
 date: "2025-11-16"
-score: null
+score: "0"
 type: "food"
 images: ["/food/11f6201dd8de6686.webp"]
 coords: [37.7979135,-122.407877]

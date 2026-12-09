@@ -2,7 +2,7 @@
 title: "Daughter Thai Kitchen"
 city: "oakland"
 date: "2026-09-08"
-score: null
+score: "9.001"
 type: "food"
 images: ["/food/35ff9f83806a2819.webp"]
 coords: [37.8269106,-122.2103886]
@@ -11,4 +11,4 @@ instagram: "https://www.instagram.com/rahulfoodpics/"
 video: false
 ---
 
-Best Thai in the bay contender
+some of the best thai food i've ever had. def best in the bay area. cool ambiance and drinks

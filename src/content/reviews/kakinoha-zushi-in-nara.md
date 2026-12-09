@@ -2,7 +2,7 @@
 title: "Kakinoha-zushi in Nara"
 city: "nara"
 date: "2025-04-24"
-score: null
+score: "8.0"
 type: "food"
 images: []
 coords: [34.684135076585,135.83212316036]

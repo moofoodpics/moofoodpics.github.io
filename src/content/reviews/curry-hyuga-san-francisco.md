@@ -11,4 +11,4 @@ instagram: "https://www.instagram.com/rahulfoodpics/"
 video: false
 ---
 
-
+some of the best japanese curry i've had in the states

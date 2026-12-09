@@ -29,13 +29,14 @@ const reviews = defineCollection({
   }),
 });
 
-// Long-form journal posts: essays, trip reports, guides.
+// Blog posts: write-ups of set menus and Michelin-starred meals.
 const posts = defineCollection({
   loader: glob({pattern: '**/*.md', base: './src/content/posts'}),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    kind: z.enum(['set-menu', 'michelin']).optional(),
     cover: z.string().optional(),
     tags: z.array(z.string()).default([]),
     reviews: z.array(reference('reviews')).default([]),
@@ -51,6 +52,7 @@ const lists = defineCollection({
     description: z.string(),
     updated: z.coerce.date(),
     order: z.number().default(99),
+    type: z.enum(['food', 'cafe']).default('food'),
     items: z.array(z.object({review: reference('reviews'), note: z.string().optional()})),
     draft: z.boolean().default(false),
   }),

@@ -1,10 +1,10 @@
 ---
 title: "Tony’s Pizza Napoletana"
 city: "san-francisco"
-date: "2023-09-25"
-score: "8.5"
+date: "2026-01-17"
+score: "8.19"
 type: "food"
-images: ["/food/716876926b65bed2.webp","/food/0c2ca3317ebc1f40.webp"]
+images: ["/food/3423afcfa64a7fae.webp","/food/716876926b65bed2.webp","/food/0c2ca3317ebc1f40.webp"]
 coords: [37.80032,-122.40894]
 approximateLocation: false
 instagram: "https://www.instagram.com/rahulfoodpics/"

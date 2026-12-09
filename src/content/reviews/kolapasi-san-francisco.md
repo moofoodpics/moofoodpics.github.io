@@ -1,14 +1,14 @@
 ---
-title: "Indian food in San Francisco"
+title: "Kolapasi"
 city: "san-francisco"
 date: "2026-02-03"
-score: "9.5"
+score: "9.11"
 type: "food"
 images: ["/food/719b075744cf45bb.webp"]
-coords: [37.782914,-122.437011]
-approximateLocation: true
+coords: [37.76008,-122.42008]
+approximateLocation: false
 instagram: "https://www.instagram.com/rahulfoodpics/"
 video: false
 ---
 
-Best Indian food in the city 💯
+Best south indian food in the city 💯

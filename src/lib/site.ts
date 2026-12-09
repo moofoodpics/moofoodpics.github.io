@@ -53,8 +53,8 @@ export const excerpt = (body = '', len = 150) => {
 
 export const reviewUrl = (r: Review) => `/reviews/${r.id}/`;
 export const TYPES = {
-  food: {label: 'Food', one: 'Food', url: '/reviews/'},
-  cafe: {label: 'Cafés', one: 'Café', url: '/cafes/'},
+  food: {label: 'Food', one: 'Food', url: '/all/?type=food'},
+  cafe: {label: 'Cafés', one: 'Café', url: '/all/?type=cafe'},
 } as const;
 export type ReviewType = keyof typeof TYPES;
 
@@ -72,3 +72,9 @@ export async function entryNo(r: Review) {
   return numbers.get(r.id)!;
 }
 export const cityUrl = (id: string) => `/places/${id}/`;
+
+// Lists live on /restaurants/, each under its own heading. Café lists are kept but not shown.
+export const listUrl = (l: {id: string}) => `/restaurants/#${l.id}`;
+
+// What a blog post is about, shown as a small tag.
+export const KINDS = {'set-menu': 'Set menu', michelin: 'Michelin'} as const;

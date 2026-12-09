@@ -10,8 +10,8 @@ this repository when asked, and open `moofoodpics.github.io`. You'll see three s
 
 - **Reviews**: every place, as a sortable list (place, food or café, city, score, date). Open one to change the score,
   write the review, add what you ordered, swap photos, or hide it as a draft.
-- **Journal**: longer posts. New posts start as drafts. Untick *draft* when it's ready.
-- **Lists**: rankings like the SF Top 10. Reorder the places to change the ranking.
+- **Blog**: write-ups of set menus and Michelin-starred meals. Pick *Set menu* or *Michelin* as the kind. New posts start as drafts. Untick *draft* when it's ready.
+- **Lists**: rankings like the SF Top 10. Reorder the places to change the ranking. Only lists with *type* food show on the Restaurants page.
 
 Each save is a commit to `main`, and the site updates about two minutes later.
 The editor's setup lives in `.pages.yml`.
@@ -62,3 +62,7 @@ npm run dev        # http://localhost:4321. Drafts are visible here, never on th
 - `src/content/lists/*.md`: rankings. Each item names a review file (without `.md`).
 - `src/data/cities.json`: cities. Add one here before using it.
 - `public/food/`: photos.
+
+## Re-rating everything
+
+`npm run rate` starts a small local tool at http://localhost:4330. It shows each review's photos, name and current score. Type a new score and an optional review, press Enter, and it moves to the next one. Changes go straight into `src/content/reviews/`, and `scripts/data/rating-progress.json` remembers which ones are done and what the old score was. Nothing goes live until you commit and push.

@@ -6,7 +6,7 @@ export async function GET(context: APIContext) {
   const posts = (await getPosts()).filter(p => !p.data.draft);
   const reviews = (await getReviews()).filter(r => !r.data.draft).slice(0, 30);
   const items = [
-    ...posts.map(p => ({title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/journal/${p.id}/`})),
+    ...posts.map(p => ({title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/blog/${p.id}/`})),
     ...reviews.map(r => ({
       title: `${r.data.title}, ${cityOf(r.data.city).name}${r.data.scoreText ? ` (${r.data.scoreText}/10)` : ''}`,
       description: excerpt(r.body, 300),

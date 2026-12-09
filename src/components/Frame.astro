@@ -7,7 +7,7 @@ const s = scoreText(r);
 ---
 <a class="frame" href={reviewUrl(r)}
   {...(filterable && {
-    'data-city': r.data.city, 'data-score': r.data.score ?? -1, 'data-date': r.data.date.getTime(),
+    'data-type': r.data.type, 'data-city': r.data.city, 'data-score': r.data.score ?? -1, 'data-date': r.data.date.getTime(),
     'data-text': `${r.data.title} ${placeLabel(r)} ${r.body ?? ''}`.toLowerCase(),
   })}>
   <div class="ph">

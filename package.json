@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "import-reviews": "node scripts/import-reviews.mjs"
+    "import-reviews": "node scripts/import-reviews.mjs",
+    "rate": "node scripts/rate.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

@@ -1,0 +1,46 @@
+---
+// Every ranked restaurant list on one page, each under its own heading.
+import Base from '../layouts/Base.astro';
+import {getEntry, render} from 'astro:content';
+import {getLists, fmtDate, placeLabel, reviewUrl, scoreText, pad, excerpt, type Review, type ReviewType} from '../lib/site';
+interface Props { type: ReviewType; title: string; heading: string; description: string }
+const {type, title, heading, description} = Astro.props;
+const lists = (await getLists()).filter(l => l.data.type === type);
+const data = await Promise.all(lists.map(async l => ({
+  l,
+  Content: (await render(l)).Content,
+  items: await Promise.all(l.data.items.map(async i => ({r: (await getEntry(i.review)) as Review, note: i.note}))),
+})));
+---
+<Base title={title} description={description} image={data[0]?.items[0]?.r.data.images[0]}>
+  <header class="head">
+    <p class="label">{title} · <a class="u" href="/all/?type=food">Everything else ↗</a></p>
+    <h1 set:html={heading} />
+    {data.length > 1 && (
+      <p class="lede">{data.map(({l}, i) => <>{i > 0 && ' · '}<a class="u" href={`#${l.id}`}>{l.data.title}</a></>)}</p>
+    )}
+  </header>
+  {data.map(({l, Content, items}) => (
+    <section class="best" id={l.id}>
+      <div class="best-top">
+        <h2>{l.data.title}{l.data.draft && <span class="draft">draft</span>}</h2>
+        <p class="label">{items.length} places · updated {fmtDate(l.data.updated)}</p>
+      </div>
+      {l.body?.trim() && <div class="lede prose"><Content /></div>}
+      <div class="ranks">
+        {items.map(({r, note}, i) => {
+          const line = note ?? excerpt(r.body, 140);
+          return (
+            <a class="rank" href={reviewUrl(r)}>
+              <span class="no">{pad(i + 1, 2)}</span>
+              <span class="ph">{r.data.images[0] ? <img src={r.data.images[0]} alt="" loading="lazy" /> : <span class="blank" style="position:absolute;inset:0;border:1px solid var(--line)" />}</span>
+              <div><h3>{r.data.title}</h3><p class="where">{placeLabel(r)}</p>{line && <p class="note">{line}</p>}</div>
+              <span class="s">{scoreText(r, 8) ?? '—'}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+  {data.length === 0 && <section class="best"><p class="quiet">No list yet.</p></section>}
+</Base>

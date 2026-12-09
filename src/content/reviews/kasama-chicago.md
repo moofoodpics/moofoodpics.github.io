@@ -2,7 +2,7 @@
 title: "Kasama"
 city: "chicago"
 date: "2024-04-14"
-score: null
+score: "6.8"
 type: "food"
 images: []
 coords: [41.8997,-87.67556]

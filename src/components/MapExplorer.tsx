@@ -38,10 +38,10 @@ export default function MapExplorer({pins, cities}: {pins: Pin[]; cities: City[]
       m.addControl(new L.AttributionControl({compact: true}), 'bottom-right');
       m.on('load', () => {
         m!.addSource('pins', {type: 'geojson', data: {type: 'FeatureCollection', features: []}, cluster: true, clusterMaxZoom: 13, clusterRadius: 40});
-        m!.addLayer({id: 'clusters', type: 'circle', source: 'pins', filter: ['has', 'point_count'], paint: {'circle-color': '#000000', 'circle-radius': 16, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1}});
-        m!.addLayer({id: 'cluster-n', type: 'symbol', source: 'pins', filter: ['has', 'point_count'], layout: {'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 12}, paint: {'text-color': '#ffffff'}});
-        m!.addLayer({id: 'pin', type: 'circle', source: 'pins', filter: ['!', ['has', 'point_count']], paint: {'circle-radius': ['case', ['boolean', ['feature-state', 'sel'], false], 9, 6.5], 'circle-color': '#000000', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5}});
-        m!.addLayer({id: 'pin-label', type: 'symbol', source: 'pins', filter: ['!', ['has', 'point_count']], minzoom: 12.5, layout: {'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-anchor': 'left', 'text-offset': [0.9, 0], 'text-optional': true}, paint: {'text-color': '#000000', 'text-halo-color': '#ffffff', 'text-halo-width': 2}});
+        m!.addLayer({id: 'clusters', type: 'circle', source: 'pins', filter: ['has', 'point_count'], paint: {'circle-color': '#1c1a16', 'circle-radius': 16, 'circle-stroke-color': '#f2ede3', 'circle-stroke-width': 1}});
+        m!.addLayer({id: 'cluster-n', type: 'symbol', source: 'pins', filter: ['has', 'point_count'], layout: {'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 12}, paint: {'text-color': '#f2ede3'}});
+        m!.addLayer({id: 'pin', type: 'circle', source: 'pins', filter: ['!', ['has', 'point_count']], paint: {'circle-radius': ['case', ['boolean', ['feature-state', 'sel'], false], 9, 6.5], 'circle-color': '#b4532f', 'circle-stroke-color': '#f2ede3', 'circle-stroke-width': 1.5}});
+        m!.addLayer({id: 'pin-label', type: 'symbol', source: 'pins', filter: ['!', ['has', 'point_count']], minzoom: 12.5, layout: {'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-anchor': 'left', 'text-offset': [0.9, 0], 'text-optional': true}, paint: {'text-color': '#1c1a16', 'text-halo-color': '#f2ede3', 'text-halo-width': 2}});
         m!.on('click', 'pin', e => { const id = e.features?.[0]?.properties?.id; if (id) setSelected(String(id)); });
         m!.on('click', 'clusters', async e => {
           const f = e.features?.[0];

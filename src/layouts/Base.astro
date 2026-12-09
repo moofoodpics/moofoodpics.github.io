@@ -10,18 +10,15 @@ interface Props {
   footer?: boolean;
 }
 const {title, description = SITE.description, image = '/food/2ba72c986ffd3201.webp', type = 'website', footer = true} = Astro.props;
-const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — a food diary by Rahul`;
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — food reviews by Rahul`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const nav = [
-  ['/reviews/', 'Food'],
-  ['/cafes/', 'Cafés'],
-  ['/rankings/', 'Lists'],
-  ['/journal/', 'Journal'],
-  ['/places/', 'Places'],
-  ['/map/', 'Map'],
-  ['/about/', 'About'],
+  ['/restaurants/', 'Restaurants'],
+  ['/blog/', 'Blog'],
+  ['/all/', 'Index'],
 ];
+const current = (href: string) => href === '/all/' ? ['/all', '/reviews', '/places', '/map'].some(p => path.startsWith(p)) : path.startsWith(href);
 ---
 <!doctype html>
 <html lang="en">
@@ -34,7 +31,7 @@ const nav = [
     <link rel="icon" href="/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0f0e0c" />
+    <meta name="theme-color" content="#f2ede3" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
@@ -49,7 +46,7 @@ const nav = [
     <header class="site-header">
       <a class="name" href="/">moofoodpics</a>
       <nav aria-label="Main">
-        {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        {nav.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>
@@ -57,9 +54,8 @@ const nav = [
       <footer class="site-footer">
         <p class="hello">Know somewhere I should eat? <a class="u" href={`mailto:${SITE.email}`}>Tell me ↗</a></p>
         <div class="bottom">
+          <a href="/about/">About</a>
           <a href={SITE.instagram} target="_blank" rel="noopener">Instagram ↗</a>
-          <a href="/rss.xml">RSS</a>
-          <a href="https://rahulmohankumar.com" target="_blank" rel="noopener">rahulmohankumar.com ↗</a>
           <span class="end">© {new Date().getFullYear()} {SITE.author} · San Francisco</span>
         </div>
       </footer>

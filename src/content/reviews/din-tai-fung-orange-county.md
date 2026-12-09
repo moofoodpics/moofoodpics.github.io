@@ -2,7 +2,7 @@
 title: "Din Tai Fung"
 city: "orange-county"
 date: "2025-06-06"
-score: null
+score: "7.2"
 type: "food"
 images: []
 coords: [33.80896,-117.92429]

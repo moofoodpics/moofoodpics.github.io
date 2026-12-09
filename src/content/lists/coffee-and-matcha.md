@@ -2,7 +2,8 @@
 title: "Coffee & Matcha, Ranked"
 description: "Every cup I've scored, from best to the ones I'd avoid."
 updated: 2026-12-02
-order: 3
+order: 1
+type: "cafe"
 items:
   - review: coffee-at-abu-dhabi-airport
   - review: coffee-in-zurich
@@ -10,7 +11,7 @@ items:
   - review: linea-caffe-san-francisco
   - review: matcha-in-kamakura
   - review: le-mils-coffee-san-francisco
-  - review: cafe-shoji-san-francisco-2026
+  - review: cafe-shoji-san-francisco
   - review: haus-coffee-san-francisco
   - review: nissan-crossing-cafe-tokyo
   - review: matcha-in-shibuya-tokyo

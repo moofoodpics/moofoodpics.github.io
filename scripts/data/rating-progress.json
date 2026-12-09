@@ -1,0 +1,592 @@
+{
+  "done": {
+    "daughter-thai-kitchen-oakland": {
+      "was": null,
+      "at": "2026-12-03T08:10:06.174Z"
+    },
+    "destapas-san-francisco": {
+      "was": "9.001",
+      "at": "2026-12-03T08:10:40.877Z"
+    },
+    "plow-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:10:59.139Z"
+    },
+    "croatia-a-few-meals-dubrovnik": {
+      "was": null,
+      "at": "2026-12-03T08:11:17.123Z"
+    },
+    "kansas-city-barbecue": {
+      "was": "8.87272",
+      "at": "2026-12-03T08:11:46.274Z"
+    },
+    "indian-food-in-the-south-bay": {
+      "was": null,
+      "at": "2026-12-03T08:12:13.058Z"
+    },
+    "altovino-san-francisco": {
+      "was": "8.778",
+      "at": "2026-12-03T08:12:38.761Z"
+    },
+    "mijote-san-francisco": {
+      "was": "7.99",
+      "at": "2026-12-03T08:13:15.963Z"
+    },
+    "anatolian-table-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:14:05.480Z"
+    },
+    "jilli-san-francisco": {
+      "was": "7.7",
+      "at": "2026-12-03T08:15:20.256Z"
+    },
+    "rubys-hook-fish-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:15:55.621Z"
+    },
+    "la-travesia-san-francisco": {
+      "was": "8.238",
+      "at": "2026-12-03T08:16:16.078Z"
+    },
+    "curry-hyuga-san-francisco": {
+      "was": "8.574",
+      "at": "2026-12-03T08:16:38.161Z"
+    },
+    "beit-rima-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:17:29.722Z"
+    },
+    "true-laurel-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:17:51.405Z"
+    },
+    "amarena-san-francisco": {
+      "was": "7.2119",
+      "at": "2026-12-03T08:18:26.792Z"
+    },
+    "brioche-bakery-and-cafe-san-francisco": {
+      "was": "7.678192",
+      "at": "2026-12-03T08:18:46.632Z"
+    },
+    "pacific-catch-san-francisco": {
+      "was": "7.882",
+      "at": "2026-12-03T08:18:50.538Z"
+    },
+    "bar-crenn-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:19:09.542Z"
+    },
+    "jules-san-francisco": {
+      "was": "8.52525",
+      "at": "2026-12-03T08:19:12.488Z"
+    },
+    "absinthe-brasserie-and-bar-san-francisco": {
+      "was": "7.98282",
+      "at": "2026-12-03T08:19:20.650Z"
+    },
+    "oha-hawaiian-bbq-morro-bay": {
+      "was": null,
+      "at": "2026-12-03T08:20:33.192Z"
+    },
+    "yuja-kitchen-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:20:57.012Z"
+    },
+    "the-parthenon-san-francisco": {
+      "was": "8.8",
+      "at": "2026-12-03T08:21:09.698Z"
+    },
+    "flour-water-san-francisco": {
+      "was": "8.44",
+      "at": "2026-12-03T08:21:19.366Z"
+    },
+    "a-mano-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:22:09.352Z"
+    },
+    "china-live-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:22:12.702Z"
+    },
+    "taishoken-san-francisco": {
+      "was": "8.33",
+      "at": "2026-12-03T08:22:18.869Z"
+    },
+    "la-lanterna-di-vittorio-new-york": {
+      "was": null,
+      "at": "2026-12-03T08:22:28.377Z"
+    },
+    "fish-cheeks-new-york": {
+      "was": null,
+      "at": "2026-12-03T08:22:33.697Z"
+    },
+    "kokkari-estiatorio-san-francisco": {
+      "was": "8.0",
+      "at": "2026-12-03T08:22:46.999Z"
+    },
+    "state-bird-provisions-san-francisco": {
+      "was": "7.7",
+      "at": "2026-12-03T08:22:59.063Z"
+    },
+    "austin-a-few-meals": {
+      "was": null,
+      "at": "2026-12-03T08:23:03.846Z"
+    },
+    "verjus-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:23:15.753Z"
+    },
+    "nopa-san-francisco": {
+      "was": "7.67",
+      "at": "2026-12-03T08:23:19.860Z"
+    },
+    "mona-lisa-restaurant-san-francisco": {
+      "was": "8.91",
+      "at": "2026-12-03T08:23:27.597Z"
+    },
+    "the-laundromat-san-francisco": {
+      "was": "8.42",
+      "at": "2026-12-03T08:23:37.439Z"
+    },
+    "mensho-tokyo-san-francisco": {
+      "was": null,
+      "at": "2026-12-03T08:23:46.471Z"
+    },
+    "trestle-san-francisco": {
+      "was": "8.544646",
+      "at": "2026-12-09T03:30:28.648Z",
+      "merged": "trestle-san-francisco-2026"
+    },
+    "hamsa-chennai": {
+      "was": null,
+      "at": "2026-12-03T08:23:55.924Z"
+    },
+    "a-meal-in-tiruchirappalli": {
+      "was": "8.9",
+      "at": "2026-12-03T08:23:57.233Z"
+    },
+    "a-stop-in-lucerne": {
+      "was": null,
+      "at": "2026-12-03T08:23:58.898Z"
+    },
+    "copra-san-francisco": {
+      "was": "8.417282",
+      "at": "2026-12-03T08:24:05.891Z"
+    },
+    "falafel-tazah-san-mateo": {
+      "was": null,
+      "at": "2026-12-09T03:24:01.197Z"
+    },
+    "katsuo-kombu-san-francisco": {
+      "was": "8.677272",
+      "at": "2026-12-09T03:24:05.000Z"
+    },
+    "a-late-night-taco-truck-los-angeles": {
+      "was": "8.57",
+      "at": "2026-12-09T03:24:13.160Z"
+    },
+    "spicy-sugar-mid-city-los-angeles": {
+      "was": "8.89",
+      "at": "2026-12-09T03:24:16.976Z"
+    },
+    "must-be-thai-south-bay": {
+      "was": "9.13738",
+      "at": "2026-12-09T03:24:25.874Z"
+    },
+    "tacos-al-vapor-michoacan-san-mateo": {
+      "was": "8.019191939393390330",
+      "at": "2026-12-09T03:24:29.967Z"
+    },
+    "din-tai-fung-orange-county": {
+      "was": null,
+      "at": "2026-12-09T03:24:34.566Z"
+    },
+    "komeya-no-bento-san-francisco": {
+      "was": null,
+      "at": "2026-12-09T03:24:40.260Z"
+    },
+    "portugal-a-few-meals-porto": {
+      "was": null,
+      "at": "2026-12-09T03:24:45.724Z"
+    },
+    "a-set-menu-in-madrid": {
+      "was": "8.6782",
+      "at": "2026-12-09T03:24:52.348Z"
+    },
+    "tapas-in-madrid": {
+      "was": "7.4",
+      "at": "2026-12-09T03:24:54.146Z"
+    },
+    "sahuaro-madrid": {
+      "was": "8.1",
+      "at": "2026-12-09T03:24:55.263Z"
+    },
+    "wagamama-heathrow-london": {
+      "was": "8.6272",
+      "at": "2026-12-09T03:24:56.458Z"
+    },
+    "a-meal-in-the-douro-valley": {
+      "was": null,
+      "at": "2026-12-09T03:25:01.631Z"
+    },
+    "lisbon-market": {
+      "was": "7.57",
+      "at": "2026-12-09T03:25:02.713Z"
+    },
+    "sushi-in-portugal-lisbon": {
+      "was": null,
+      "at": "2026-12-09T03:25:02.862Z"
+    },
+    "takos-al-pastor-madrid": {
+      "was": "9.56",
+      "at": "2026-12-09T03:25:13.077Z"
+    },
+    "tiya-san-francisco": {
+      "was": "6.572",
+      "at": "2026-12-09T03:25:15.066Z"
+    },
+    "kakinoha-zushi-in-nara": {
+      "was": null,
+      "at": "2026-12-09T03:25:19.742Z"
+    },
+    "street-food-in-kamakura": {
+      "was": null,
+      "at": "2026-12-09T03:25:34.650Z"
+    },
+    "gyoza-in-harajuku-tokyo": {
+      "was": null,
+      "at": "2026-12-09T03:25:38.614Z"
+    },
+    "camino-alto-san-francisco": {
+      "was": "8.13",
+      "at": "2026-12-09T03:25:42.510Z"
+    },
+    "the-progress-san-francisco": {
+      "was": "8.35",
+      "at": "2026-12-09T03:25:46.218Z"
+    },
+    "moegi-osaka": {
+      "was": "9.493",
+      "at": "2026-12-09T03:25:49.547Z"
+    },
+    "gion-duck-noodles-kyoto": {
+      "was": "8.891",
+      "at": "2026-12-09T03:25:52.104Z"
+    },
+    "sushi-atsuya-osaka": {
+      "was": "9.47",
+      "at": "2026-12-09T03:25:54.526Z"
+    },
+    "japanese-curry-in-kyoto": {
+      "was": "8.06",
+      "at": "2026-12-09T03:25:57.229Z"
+    },
+    "eel-onigiri-at-tsukiji-tokyo": {
+      "was": null,
+      "at": "2026-12-09T03:26:02.834Z"
+    },
+    "curry-in-ginza-tokyo": {
+      "was": "8.64",
+      "at": "2026-12-09T03:26:04.059Z"
+    },
+    "souffle-pancakes-in-tokyo": {
+      "was": "9.0367",
+      "at": "2026-12-09T03:26:12.368Z"
+    },
+    "waratako-tokyo": {
+      "was": null,
+      "at": "2026-12-09T03:26:18.346Z"
+    },
+    "kajiken-san-mateo": {
+      "was": null,
+      "at": "2026-12-09T03:26:24.908Z"
+    },
+    "cracked-and-battered-san-francisco": {
+      "was": null,
+      "at": "2026-12-09T03:26:30.035Z"
+    },
+    "pita-gyros-san-francisco": {
+      "was": null,
+      "at": "2026-12-09T03:26:34.583Z"
+    },
+    "aba-chicago": {
+      "was": null,
+      "at": "2026-12-09T03:26:38.479Z"
+    },
+    "lao-peng-you-chicago": {
+      "was": null,
+      "at": "2026-12-09T03:26:42.169Z"
+    },
+    "kasama-chicago": {
+      "was": null,
+      "at": "2026-12-09T03:26:48.786Z"
+    },
+    "birdbox-san-francisco": {
+      "was": "5.5",
+      "at": "2026-12-09T03:26:50.185Z"
+    },
+    "lapisara-eatery-san-francisco": {
+      "was": "7.3",
+      "at": "2026-12-09T03:26:52.003Z"
+    },
+    "hawaii-a-few-meals": {
+      "was": null,
+      "at": "2026-12-09T03:26:54.471Z"
+    },
+    "paprika-san-francisco": {
+      "was": "8.2",
+      "at": "2026-12-09T03:26:56.185Z"
+    },
+    "clinton-street-baking-company-new-york": {
+      "was": "8.0",
+      "at": "2026-12-09T03:26:57.768Z"
+    },
+    "electric-burrito-new-york": {
+      "was": "7.9",
+      "at": "2026-12-09T03:26:59.479Z"
+    },
+    "francoli-gourmet-orange-county": {
+      "was": "8.2",
+      "at": "2026-12-09T03:27:01.177Z"
+    },
+    "lindustrie-pizzeria-new-york": {
+      "was": "9.3",
+      "at": "2026-12-09T03:30:28.647Z",
+      "merged": "lindustrie-pizzeria-new-york-2025"
+    },
+    "mos-grill-san-francisco": {
+      "was": "7.2",
+      "at": "2026-12-09T03:27:05.002Z"
+    },
+    "soothr-new-york": {
+      "was": "7.9",
+      "at": "2026-12-09T03:27:13.568Z"
+    },
+    "sunny-and-annies-deli-new-york": {
+      "was": "8.5",
+      "at": "2026-12-09T03:27:14.975Z"
+    },
+    "ramen-parlor-san-mateo": {
+      "was": "8.8",
+      "at": "2026-12-09T03:30:28.647Z",
+      "merged": "ramen-parlor-san-mateo-2023"
+    },
+    "sisterita-san-francisco": {
+      "was": "8.0",
+      "at": "2026-12-09T03:27:30.760Z"
+    },
+    "sotto-mare-san-francisco": {
+      "was": "8.1",
+      "at": "2026-12-09T03:27:33.774Z"
+    },
+    "tonys-pizza-napoletana-san-francisco": {
+      "was": "8.5",
+      "at": "2026-12-09T03:30:28.647Z",
+      "merged": "tonys-pizza-napoletana-san-francisco-2026"
+    },
+    "asian-box-san-francisco": {
+      "was": "5",
+      "at": "2026-12-09T03:27:44.764Z"
+    },
+    "barcelona-a-few-meals": {
+      "was": null,
+      "at": "2026-12-09T03:27:48.353Z"
+    },
+    "berlin-a-few-meals": {
+      "was": null,
+      "at": "2026-12-09T03:27:53.389Z"
+    },
+    "prague-a-few-meals": {
+      "was": "8.6",
+      "at": "2026-12-09T03:27:54.635Z"
+    },
+    "souvla-san-francisco": {
+      "was": "8.2",
+      "at": "2026-12-09T03:30:28.647Z",
+      "merged": "souvla-san-francisco-2025"
+    },
+    "a-changing-menu-in-paris": {
+      "was": "8.7",
+      "at": "2026-12-09T03:27:56.219Z"
+    },
+    "borough-market-london": {
+      "was": "9",
+      "at": "2026-12-09T03:27:58.262Z"
+    },
+    "curry-pizza-house-berkeley": {
+      "was": "7.5",
+      "at": "2026-12-09T03:27:59.921Z"
+    },
+    "horn-barbecue-oakland": {
+      "was": "8.7",
+      "at": "2026-12-09T03:28:01.730Z"
+    },
+    "seabreeze-on-the-dock-oakland": {
+      "was": "7.5",
+      "at": "2026-12-09T03:28:02.977Z"
+    },
+    "north-italia-orange-county": {
+      "was": "6",
+      "at": "2026-12-09T03:28:04.118Z"
+    },
+    "phoholic-2-orange-county": {
+      "was": "8.6",
+      "at": "2026-12-09T03:28:04.921Z"
+    },
+    "thh-sandwiches-orange-county": {
+      "was": "8.6",
+      "at": "2026-12-09T03:28:06.093Z"
+    },
+    "a-filipino-food-truck-berkeley": {
+      "was": "7.4",
+      "at": "2026-12-09T03:28:07.021Z"
+    },
+    "el-farolito-san-francisco": {
+      "was": "8.6",
+      "at": "2026-12-09T03:28:08.686Z"
+    },
+    "imm-thai-street-food-berkeley": {
+      "was": "9.2",
+      "at": "2026-12-09T03:28:09.685Z"
+    },
+    "alamo-square-seafood-grill-san-francisco": {
+      "was": "4.8",
+      "at": "2026-12-09T03:28:10.410Z"
+    },
+    "kiraku-berkeley": {
+      "was": "8.5",
+      "at": "2026-12-09T03:28:12.459Z"
+    },
+    "shorebird-orange-county": {
+      "was": "6.8",
+      "at": "2026-12-09T03:28:13.442Z"
+    },
+    "champions-curry-berkeley": {
+      "was": "8.5",
+      "at": "2026-12-09T03:28:14.243Z"
+    },
+    "la-mediterranee-oakland": {
+      "was": "8.2",
+      "at": "2026-12-09T03:28:14.911Z"
+    },
+    "la-note-berkeley": {
+      "was": "6.7",
+      "at": "2026-12-09T03:28:15.593Z"
+    },
+    "little-plearn-berkeley": {
+      "was": "6.8",
+      "at": "2026-12-09T03:28:16.100Z"
+    },
+    "comal-berkeley": {
+      "was": "6.3",
+      "at": "2026-12-09T03:28:17.018Z"
+    },
+    "champa-garden-oakland": {
+      "was": "8.6",
+      "at": "2026-12-09T03:28:17.575Z"
+    },
+    "indian-food-in-tokyo": {
+      "was": null,
+      "at": "2026-12-09T03:28:19.743Z"
+    },
+    "daryoush-berkeley": {
+      "was": "8.3",
+      "at": "2026-12-09T03:28:20.401Z"
+    },
+    "drakes-dealership-oakland": {
+      "was": "8.5",
+      "at": "2026-12-09T03:28:21.434Z"
+    },
+    "noodle-dynasty-berkeley": {
+      "was": "9.1",
+      "at": "2026-12-09T03:28:21.951Z"
+    },
+    "monte-cristo-taqueria-berkeley": {
+      "was": "6.5",
+      "at": "2026-12-09T03:28:27.776Z"
+    },
+    "u-dessert-story-berkeley": {
+      "was": "7.75",
+      "at": "2026-12-09T03:28:28.833Z"
+    },
+    "daeho-san-francisco": {
+      "was": "8.5",
+      "at": "2026-12-09T03:28:29.984Z"
+    },
+    "limon-san-francisco": {
+      "was": "9.4",
+      "at": "2026-12-09T03:30:28.646Z",
+      "merged": "limon-san-francisco-2023"
+    },
+    "asha-thai-san-francisco": {
+      "was": "7.3",
+      "at": "2026-12-09T03:28:32.123Z"
+    },
+    "wise-sons-san-francisco": {
+      "was": "8.3",
+      "at": "2026-12-09T03:28:32.915Z"
+    },
+    "marufuku-ramen-san-francisco": {
+      "was": "9.5",
+      "at": "2026-12-09T03:28:37.576Z"
+    },
+    "cordon-bleu-san-francisco": {
+      "was": "0",
+      "at": "2026-12-09T03:28:38.987Z"
+    },
+    "molinari-delicatessen-san-francisco": {
+      "was": "7.3",
+      "at": "2026-12-09T03:28:42.308Z"
+    },
+    "rural-ramen-bar-san-francisco": {
+      "was": "7.3",
+      "at": "2026-12-09T03:28:42.970Z"
+    },
+    "a-brunch-in-new-york": {
+      "was": "6.8",
+      "at": "2026-12-09T03:28:43.744Z"
+    },
+    "hortus-new-york": {
+      "was": "9.1",
+      "at": "2026-12-09T03:28:44.707Z"
+    },
+    "joes-pizza-new-york": {
+      "was": "8.0",
+      "at": "2026-12-09T03:28:45.274Z"
+    },
+    "liberty-bagels-new-york": {
+      "was": "8.0",
+      "at": "2026-12-09T03:28:45.807Z"
+    },
+    "prince-street-pizza-new-york": {
+      "was": "7.5",
+      "at": "2026-12-09T03:28:46.282Z"
+    },
+    "cielito-lindo-san-francisco": {
+      "was": "7.5",
+      "at": "2026-12-09T03:28:46.907Z"
+    },
+    "ramen-in-japantown-san-francisco": {
+      "was": "3",
+      "at": "2026-12-09T03:28:47.674Z"
+    },
+    "curry-leaf-san-francisco": {
+      "was": "8.8",
+      "at": "2026-12-09T03:30:28.646Z",
+      "merged": "curry-leaf-san-francisco-2026"
+    },
+    "taqueria-el-azteca-stockton": {
+      "was": "8.5",
+      "at": "2026-12-09T03:28:55.706Z"
+    },
+    "cafe-shoji-san-francisco": {
+      "was": null,
+      "at": "2026-12-09T03:30:28.645Z",
+      "merged": "cafe-shoji-san-francisco-2026"
+    },
+    "kolapasi-san-francisco": {
+      "was": "9.5",
+      "at": "2026-12-03T08:20:23.509Z"
+    }
+  }
+}

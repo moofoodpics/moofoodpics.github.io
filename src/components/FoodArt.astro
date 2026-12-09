@@ -1,0 +1,79 @@
+---
+// Three single-weight line drawings (ramen, coffee, pizza) that take turns on the home page.
+// Each one draws itself in when it appears. Reduced motion: shows the first one, still.
+---
+<div class="food-art" data-art>
+  <div class="stage">
+    <svg class="on" data-slide="0" viewBox="0 0 420 340" fill="none" role="img" aria-label="Line drawing of a bowl of ramen with nori and chopsticks">
+      <g class="steam">
+        <path pathLength="1" style="--d:1.5s" d="M168 118c-14-16 12-28 0-46s12-30 0-48" />
+        <path pathLength="1" style="--d:1.65s" d="M210 110c-14-18 12-30 0-50s12-32 0-52" />
+        <path pathLength="1" style="--d:1.8s" d="M252 118c-14-16 12-28 0-46s12-30 0-48" />
+      </g>
+      <ellipse pathLength="1" style="--d:0s" cx="210" cy="178" rx="160" ry="24" />
+      <path pathLength="1" style="--d:.35s" d="M50 178c6 52 70 92 160 92s154-40 160-92" />
+      <path pathLength="1" style="--d:.7s" d="M172 270l-6 18h88l-6-18" />
+      <path pathLength="1" style="--d:.9s" d="M156 188c12-7 24-7 36 0s24 7 36 0 24-7 36 0" />
+      <path pathLength="1" style="--d:1s" d="M112 180l-6-48 38-6 6 52" />
+      <circle pathLength="1" style="--d:1.1s" cx="292" cy="190" r="4" />
+      <circle pathLength="1" style="--d:1.15s" cx="318" cy="181" r="3.5" />
+      <path pathLength="1" style="--d:1.2s" d="M262 168L410 70" />
+      <path pathLength="1" style="--d:1.3s" d="M276 172L416 82" />
+    </svg>
+    <svg data-slide="1" viewBox="0 0 420 340" fill="none" role="img" aria-label="Line drawing of a cup of coffee on a saucer">
+      <g class="steam">
+        <path pathLength="1" style="--d:1.4s" d="M186 118c-12-14 10-24 0-40s10-26 0-42" />
+        <path pathLength="1" style="--d:1.55s" d="M214 112c-12-16 10-26 0-44s10-28 0-46" />
+        <path pathLength="1" style="--d:1.7s" d="M242 118c-12-14 10-24 0-40s10-26 0-42" />
+      </g>
+      <ellipse pathLength="1" style="--d:0s" cx="210" cy="140" rx="82" ry="13" />
+      <path pathLength="1" style="--d:.3s" d="M128 140l10 116c2 12 10 18 22 18h100c12 0 20-6 22-18l10-116" />
+      <path pathLength="1" style="--d:.6s" d="M288 168c46-6 52 54-6 62" />
+      <path pathLength="1" style="--d:.8s" d="M70 276c0 12 62 22 140 22s140-10 140-22" />
+      <path pathLength="1" style="--d:.9s" d="M70 276c0-7 22-13 58-16" />
+      <path pathLength="1" style="--d:.9s" d="M350 276c0-7-22-13-58-16" />
+      <path pathLength="1" style="--d:1.1s" d="M210 150c-10-4-22-1-22 4s12 6 22 0c10 6 22 5 22 0s-12-8-22-4z" />
+    </svg>
+    <svg data-slide="2" viewBox="0 0 420 340" fill="none" role="img" aria-label="Line drawing of a slice of pizza">
+      <path pathLength="1" style="--d:0s" d="M88 104c80-34 164-34 244 0" />
+      <path pathLength="1" style="--d:.3s" d="M88 104L210 312L332 104" />
+      <path pathLength="1" style="--d:.6s" d="M99 124c74-30 148-30 222 0" />
+      <circle pathLength="1" style="--d:.9s" cx="178" cy="160" r="15" />
+      <circle pathLength="1" style="--d:1s" cx="246" cy="176" r="12" />
+      <circle pathLength="1" style="--d:1.1s" cx="206" cy="232" r="10" />
+      <path pathLength="1" style="--d:1.3s" d="M150 142c6 4 10 4 14 0M226 136c4 3 8 3 12 0M232 214c4 4 8 4 12 0" />
+    </svg>
+  </div>
+</div>
+<style>
+  .food-art { width: 100%; }
+  .stage { position: relative; aspect-ratio: 420 / 340; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .6s ease; }
+  .stage svg.on { opacity: 1; }
+  .stage path, .stage ellipse, .stage circle {
+    stroke: var(--fg); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
+  }
+  .stage svg.on :is(path, ellipse, circle) { animation: draw 1.6s cubic-bezier(.6, .1, .2, 1) var(--d) forwards; }
+  .stage .steam path { stroke: var(--accent); }
+  .stage svg.on .steam { animation: drift 6s ease-in-out 3s infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes drift { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-8px); opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .stage :is(path, ellipse, circle) { stroke-dashoffset: 0; }
+    .stage svg.on :is(path, ellipse, circle), .stage svg.on .steam { animation: none; }
+  }
+</style>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-art]')) {
+    const slides = [...root.querySelectorAll<SVGElement>('[data-slide]')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    };
+    const auto = () => { clearInterval(timer); if (!still) timer = window.setInterval(() => show(i + 1), 6000); };
+    auto();
+  }
+</script>

@@ -12,7 +12,7 @@ const nums = await Promise.all(reviews.map(entryNo));
     return (
       <a class="row" href={reviewUrl(r)} data-img={r.data.images[0] ?? ''}
         {...(filterable && {
-          'data-city': r.data.city, 'data-score': r.data.score ?? -1, 'data-date': r.data.date.getTime(),
+          'data-type': r.data.type, 'data-city': r.data.city, 'data-score': r.data.score ?? -1, 'data-date': r.data.date.getTime(),
           'data-text': `${r.data.title} ${placeLabel(r)} ${r.body ?? ''}`.toLowerCase(),
         })}>
         <span class="n">{numbered === 'rank' ? pad(i + 1, 2) : pad(nums[i])}</span>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getPosts, fmtDate, KINDS} from '../../lib/site';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Rahul's write-ups of set menus and Michelin-starred restaurants, course by course.">
+  {posts.length === 0
+    ? <header class="head"><p class="label">Blog</p><h1>Coming soon.</h1></header>
+    : <>
+        <header class="head">
+          <p class="label">Blog</p>
+          <h1>Set menus and<br />Michelin stars.</h1>
+          <p class="lede">The long meals, written up course by course.</p>
+        </header>
+        <section class="section">
+          <div class="posts">{posts.map(p => (
+            <a class="post-link" href={`/blog/${p.id}/`}>
+              <span class="label">{fmtDate(p.data.date, 'num')}{p.data.kind && <><br />{KINDS[p.data.kind]}</>}</span>
+              <div><h2>{p.data.title}{p.data.draft && <span class="draft">draft</span>}</h2><p>{p.data.description}</p></div>
+            </a>
+          ))}</div>
+        </section>
+      </>}
+</Base>

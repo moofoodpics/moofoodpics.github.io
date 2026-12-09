@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Frame from '../../components/Frame.astro';
 import {getEntries, render} from 'astro:content';
-import {getPosts, fmtDate, SITE} from '../../lib/site';
+import {getPosts, fmtDate, SITE, KINDS} from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await getPosts()).map(post => ({params: {slug: post.id}, props: {post}}));
@@ -13,7 +13,7 @@ const mentioned = await getEntries(post.data.reviews);
 ---
 <Base title={post.data.title} description={post.data.description} image={post.data.cover} type="article">
   <header class="head">
-    <p class="label"><a href="/journal/">Journal</a> / {fmtDate(post.data.date)} / {SITE.author}{post.data.draft && <span class="draft">draft</span>}</p>
+    <p class="label"><a href="/blog/">Blog</a> / {fmtDate(post.data.date)}{post.data.kind && ` / ${KINDS[post.data.kind]}`} / {SITE.author}{post.data.draft && <span class="draft">draft</span>}</p>
     <h1 style="max-width:16ch">{post.data.title}</h1>
     <p class="lede">{post.data.description}</p>
   </header>

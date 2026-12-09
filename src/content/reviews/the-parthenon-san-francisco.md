@@ -2,7 +2,7 @@
 title: "The Parthenon"
 city: "san-francisco"
 date: "2026-01-19"
-score: "8.8"
+score: "8.2"
 type: "food"
 images: ["/food/ab8b0359a3fdffce.webp"]
 coords: [37.78918,-122.40983]

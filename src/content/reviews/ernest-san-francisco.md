@@ -2,7 +2,7 @@
 title: "Ernest"
 city: "san-francisco"
 date: "2026-09-30"
-score: null
+score: "8.1"
 type: "food"
 images: ["/food/40f23a1ce17ce07b.webp"]
 coords: [37.76316,-122.41099]

@@ -2,7 +2,7 @@
 title: "Taquería El Califa de León"
 city: "mexico-city"
 date: "2026-11-15"
-score: null
+score: "8.5"
 type: "food"
 images: ["/food/127c0333da5d4a4d.webp"]
 coords: [19.43917,-99.15604]

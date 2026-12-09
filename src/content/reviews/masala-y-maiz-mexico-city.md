@@ -2,7 +2,7 @@
 title: "Masala y Maíz"
 city: "mexico-city"
 date: "2026-11-16"
-score: null
+score: "7.0"
 type: "food"
 images: ["/food/5857af6362425bf9.webp"]
 coords: [19.43283,-99.14699]
